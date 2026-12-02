@@ -1,6 +1,9 @@
 # Reference assignment PDF (retained locally, never committed)
 /reference/*.pdf
 
+# Private local learning document (never stage, commit, push, or submit)
+/docs/project-story-and-interview-guide.md
+
 # Python caches
 __pycache__/
 *.py[cod]
