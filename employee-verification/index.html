@@ -87,6 +87,11 @@ function renderDeps(){
 }
 function showError(message){errorBox.textContent=message;errorBox.style.display="block";}
 function clearMessages(){errorBox.textContent="";errorBox.style.display="none";document.getElementById("success").style.display="none";}
+function invalidateConfirmation(){
+  document.getElementById("confirm").checked=false;
+  clearMessages();
+  document.getElementById("export-status").textContent="Changes not yet confirmed";
+}
 function validate(){
   const name=document.getElementById("name").value.trim();
   const dob=document.getElementById("dob").value;
@@ -99,10 +104,13 @@ function validate(){
   if(!document.getElementById("confirm").checked){showError("Please confirm that you reviewed the sample details.");return false;}
   clearMessages();return true;
 }
-depRoot.addEventListener("input",e=>{const i=e.target.dataset.index,f=e.target.dataset.field;if(i!==undefined&&f)deps[Number(i)][f]=e.target.value;});
-depRoot.addEventListener("change",e=>{const i=e.target.dataset.index,f=e.target.dataset.field;if(i!==undefined&&f)deps[Number(i)][f]=e.target.value;});
-depRoot.addEventListener("click",e=>{const i=e.target.dataset.remove;if(i!==undefined){deps.splice(Number(i),1);renderDeps();clearMessages();}});
-document.getElementById("add").addEventListener("click",()=>{deps.push({name:"",dob:"",relationship:"Child"});renderDeps();clearMessages();});
+depRoot.addEventListener("input",e=>{const i=e.target.dataset.index,f=e.target.dataset.field;if(i!==undefined&&f){deps[Number(i)][f]=e.target.value;invalidateConfirmation();}});
+depRoot.addEventListener("change",e=>{const i=e.target.dataset.index,f=e.target.dataset.field;if(i!==undefined&&f){deps[Number(i)][f]=e.target.value;invalidateConfirmation();}});
+depRoot.addEventListener("click",e=>{const i=e.target.dataset.remove;if(i!==undefined){deps.splice(Number(i),1);renderDeps();invalidateConfirmation();}});
+document.getElementById("add").addEventListener("click",()=>{deps.push({name:"",dob:"",relationship:"Child"});renderDeps();invalidateConfirmation();});
+["name","dob"].forEach(id=>document.getElementById(id).addEventListener("input",invalidateConfirmation));
+["name","dob"].forEach(id=>document.getElementById(id).addEventListener("change",invalidateConfirmation));
+document.getElementById("confirm").addEventListener("change",clearMessages);
 document.getElementById("submit").addEventListener("click",()=>{
   if(!validate())return;
   document.getElementById("success").style.display="block";
@@ -116,7 +124,7 @@ document.getElementById("export").addEventListener("click",()=>{
   deps.forEach((d,i)=>rows.push([`${member}-D${i+1}`,emp,"Dependent",d.name.trim(),d.dob,d.relationship,"Verified"]));
   const csv=rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
   const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="demo-employee-verification.csv";a.click();URL.revokeObjectURL(url);
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="demo-employee-verification.csv";document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   document.getElementById("export-status").textContent=`Exported ${rows.length-1} fictional member row(s)`;
 });
 renderDeps();
