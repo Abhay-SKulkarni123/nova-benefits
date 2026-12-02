@@ -1,14 +1,14 @@
 {
   "status": "PASS",
   "python_unit_tests": {
-    "passed": 12,
+    "passed": 13,
     "failed": 0,
     "command": "python -m unittest model.test_model_engine -v"
   },
   "engine_calendar_days": 46,
   "daily_engine_workbook_field_comparisons": 782,
   "daily_reconciliation_mismatches": 0,
-  "maximum_absolute_daily_difference": 3.001332515850663e-11,
+  "maximum_absolute_daily_difference": 3.637978807091713e-12,
   "workbook_formula_audit": [
     {
       "sheet": "Inputs",
@@ -156,11 +156,11 @@
     "contractor_decision_date": "2027-03-06",
     "contractor_first_productive": "2027-03-11",
     "template_clients": [
-      "Client W",
-      "Client Y",
       "Client A",
       "Client B",
-      "Client C"
+      "Client C",
+      "Client R",
+      "Client W"
     ],
     "automation_request_date": "2027-02-15",
     "automation_go_live": "2027-03-12",
@@ -172,9 +172,26 @@
     "peak_backlog": 5708.4,
     "peak_backlog_date": "2027-03-18"
   },
+  "template_search": {
+    "eligible_clients": 20,
+    "combinations_evaluated": 15504,
+    "ranking": [
+      "maximum e-cards",
+      "minimum peak backlog",
+      "maximum lives covered by selected templates",
+      "earliest send-date profile"
+    ],
+    "selected": [
+      "Client A",
+      "Client B",
+      "Client C",
+      "Client R",
+      "Client W"
+    ]
+  },
   "alternative_2027_04_01_cutoff": {
-    "ecards": 44895.4416,
-    "remaining": 104.5584
+    "ecards": 44895.204,
+    "remaining": 104.7960000000021
   },
   "recalculation": {
     "application": "LibreOffice",

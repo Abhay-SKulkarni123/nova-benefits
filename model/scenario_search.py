@@ -101,8 +101,62 @@ def template_search(candidates: List[str], k: int = 5) -> List[dict]:
     return results
 
 
+def eligible_template_candidates() -> List[str]:
+    """Return all clients that can receive a template with seven calendar days' lead."""
+    start = date(2027, 2, 15)
+    return [
+        c.client_id for c in BASE_CLIENTS
+        if (c.data_date - start).days >= 7
+    ]
+
+
+def combined_template_search(candidates: List[str], k: int = 5) -> List[dict]:
+    """Search template sets under the recommended 8-contractor + automation plan.
+
+    Rank by e-cards (descending), peak backlog (ascending), total lives covered
+    by templates (descending), then earlier template send-date profile.
+    """
+    results = []
+    for ids in combinations(candidates, k):
+        templates, sends = with_template(list(ids))
+        p = Params(
+            contractor_count=8,
+            contractor_decision_date=date(2027, 3, 6),
+            automation_enabled=True,
+            automation_request_date=date(2027, 2, 15),
+            template_clients=templates,
+            template_send_dates=sends,
+            scenario_name="Combined template search",
+        )
+        summary = run_model(p)["summary"]
+        lives_covered = sum(
+            c.lives for c in BASE_CLIENTS if c.client_id in ids
+        )
+        send_profile = tuple(sorted(sends[cid] for cid in ids))
+        results.append({
+            "clients": ids,
+            "ecards": summary["ecards_by_cutoff"],
+            "misses": summary["remaining_by_cutoff"],
+            "peak": summary["peak_backlog"],
+            "peak_date": summary["peak_backlog_date"],
+            "last_upload": summary["last_upload"],
+            "template_lives": lives_covered,
+            "send_profile": send_profile,
+        })
+    results.sort(
+        key=lambda x: (
+            -x["ecards"],
+            x["peak"],
+            -x["template_lives"],
+            x["send_profile"],
+            x["clients"],
+        )
+    )
+    return results
+
+
 if __name__ == "__main__":
-    candidates = ["Client A", "Client B", "Client C", "Client Y", "Client V", "Client S", "Client R", "Client X", "Client W"]
+    candidates = eligible_template_candidates()
     c = contractor_search()
     c.sort(key=lambda x: (-x["ecards"], x["cost"]))
     print("TOP CONTRACTOR")

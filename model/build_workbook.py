@@ -301,7 +301,7 @@ def build_client_schedule(wb, IN):
         "Template Client Name", "Notes",
     ]
     style_header(ws, 4, headers)
-    selected_ids = ["Client A", "Client B", "Client C", "Client Y", "Client W"]
+    selected_ids = ["Client A", "Client B", "Client C", "Client R", "Client W"]
     templates, sends = with_template(selected_ids)
     for i, client in enumerate(BASE_CLIENTS):
         r = 5 + i
@@ -1010,7 +1010,7 @@ def build_checks(wb, IN, DM, day_cols, ledger_total_col, ledger_first, ledger_la
 
 
 def scenario_log_rows():
-    ids = ["Client A", "Client B", "Client C", "Client Y", "Client W"]
+    ids = ["Client A", "Client B", "Client C", "Client R", "Client W"]
     templates, sends = with_template(ids)
     scenarios = [
         ("Baseline", Params(scenario_name="Baseline")),

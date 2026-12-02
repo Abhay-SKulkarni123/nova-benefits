@@ -85,7 +85,7 @@ class ModelEngineTests(unittest.TestCase):
 
     def test_re_error_sensitivity_and_alternative_deadline(self):
         from .scenario_search import with_template
-        ids = ["Client A", "Client B", "Client C", "Client Y", "Client W"]
+        ids = ["Client A", "Client B", "Client C", "Client R", "Client W"]
         templates, sends = with_template(ids)
         base = dict(contractor_count=8, contractor_decision_date=date(2027, 3, 6),
                     automation_enabled=True, automation_request_date=date(2027, 2, 15),
@@ -93,7 +93,24 @@ class ModelEngineTests(unittest.TestCase):
         re_error = run_model(Params(**base, re_error=True, max_correction_loops=2))["summary"]
         self.assertLess(re_error["ecards_by_cutoff"], 44820.0)
         alternative = run_model(Params(**base, ecard_cutoff=date(2027, 4, 1)))["summary"]
-        self.assertAlmostEqual(alternative["ecards_by_cutoff"], 44895.4416)
+        self.assertAlmostEqual(alternative["ecards_by_cutoff"], 44895.204)
+
+
+    def test_combined_template_search_tie_break(self):
+        from .scenario_search import combined_template_search, eligible_template_candidates
+        candidates = eligible_template_candidates()
+        self.assertEqual(len(candidates), 20)
+        # A focused candidate subset makes the documented R/V/Y tie-break reproducible.
+        result = combined_template_search(
+            ["Client A", "Client B", "Client C", "Client R", "Client V", "Client Y", "Client W"],
+            5,
+        )
+        self.assertEqual(
+            set(result[0]["clients"]),
+            {"Client R", "Client W", "Client A", "Client B", "Client C"},
+        )
+        self.assertEqual(result[0]["ecards"], 44820.0)
+        self.assertEqual(result[0]["peak"], 5708.4)
 
     def test_parameter_guardrails(self):
         with self.assertRaises(ValueError):
@@ -105,7 +122,7 @@ class ModelEngineTests(unittest.TestCase):
 
     def test_combined_reference_scenario(self):
         from .scenario_search import with_template
-        ids = ["Client A", "Client B", "Client C", "Client Y", "Client W"]
+        ids = ["Client A", "Client B", "Client C", "Client R", "Client W"]
         templates, sends = with_template(ids)
         p = Params(contractor_count=8, contractor_decision_date=date(2027, 3, 6),
                    automation_enabled=True, automation_request_date=date(2027, 2, 15),
