@@ -1,0 +1,7 @@
+# Renewal Rush 45K — CEO Summary
+
+Nova must prepare 45,000 covered lives across 25 corporate clients for policies starting on 1 April 2027, with an active e-card available to every employee and dependent by that date. The operating plan combines the six-person permanent team with a time-bound contractor decision, early HR validation templates for the five highest-impact eligible clients, and bulk validation automation requested at the earliest permitted date. The current model scenario indicates 44,820 e-cards by the 31 March base-case cutoff, leaving 180 lives at risk; this figure is a provisional model output and must not be treated as validated until the workbook is rebuilt and independently reconciled against the Python engine. We will manage the remaining risk through daily client-level exception lists, named HR owners, expedited correction follow-up, and an executive escalation for any life that cannot be endorsed before the insurer cutoff. I am asking leadership to approve the proposed capacity levers and the escalation protocol, subject to the final validated model confirming the staffing cost and coverage forecast.
+
+## Submission status
+
+The five sentences above meet the required format. The numerical forecast and staffing recommendation are not final sign-off figures: the existing workbook has known formula/reproducibility concerns. Replace the provisional figures only after the repaired workbook and independent validation agree.

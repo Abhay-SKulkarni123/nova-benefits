@@ -1,0 +1,12 @@
+scenario,contractor_count,decision_date,template_clients,automation_request,automation_go_live,ecards,misses,deadline_met,cost,peak_backlog,peak_backlog_date,last_upload
+Baseline,0,,None,,,30180.075,14819.925,False,0.0,20299.98,2027-03-22,2027-04-01
+Contractor-only,10,2027-03-06,None,,,43970.9724,1029.0276000000013,False,324000.0,9019.98,2027-03-22,2027-03-31
+HR-template-only,0,,"Client W, Client Y, Client A, Client B, Client C",,,31500.186,13499.813999999998,False,0.0,20010.4968,2027-03-22,2027-04-01
+Automation-only,0,,None,2027-02-15,2027-03-12,36379.5,8620.5,False,0.0,16915.98,2027-03-22,2027-04-01
+Combined recommended,8,2027-03-06,"Client W, Client Y, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,False,259200.0,5708.4,2027-03-18,2027-03-30
+Combined - decision 5 days later,8,2027-03-11,"Client W, Client Y, Client A, Client B, Client C",2027-02-15,2027-03-12,44631.7537536,368.2462463999982,False,201600.0,9469.6968,2027-03-22,2027-03-31
+Combined - 27 Mar alternative,8,2027-03-06,"Client W, Client Y, Client A, Client B, Client C",2027-02-15,2027-03-12,44895.4416,104.55840000000171,False,259200.0,5708.4,2027-03-18,2027-03-30
+Combined - 7 working-day template lead,8,2027-03-06,None,2027-02-15,2027-03-12,44550.0,450.0,False,259200.0,5721.0,2027-03-18,2027-03-30
+Combined - cost end 30 Mar,8,2027-03-06,"Client W, Client Y, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,False,244800.0,5708.4,2027-03-18,2027-03-30
+Combined - absolute 450 ramp,8,2027-03-06,"Client W, Client Y, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,False,259200.0,5708.4,2027-03-18,2027-03-30
+Combined - re-error sensitivity,8,2027-03-06,"Client W, Client Y, Client A, Client B, Client C",2027-02-15,2027-03-12,44775.55427328,224.44572671999777,False,259200.0,5718.922799999999,2027-03-18,2027-04-01

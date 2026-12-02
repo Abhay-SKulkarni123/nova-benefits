@@ -88,6 +88,24 @@ class Params:
     template_send_dates: Dict[str, Optional[date]] = field(default_factory=dict)
     scenario_name: str = "Baseline"
 
+    def __post_init__(self) -> None:
+        if self.model_end < self.model_start:
+            raise ValueError("model_end must be on or after model_start")
+        for name in ("permanent_count", "contractor_limit", "contractor_count", "template_limit", "template_lead_days", "correction_days", "endorsement_days", "ecard_days", "contractor_delay_days", "contractor_ramp_days", "automation_build_days", "max_correction_loops"):
+            if getattr(self, name) < 0:
+                raise ValueError(f"{name} must be non-negative")
+        if self.contractor_count > self.contractor_limit:
+            raise ValueError("contractor_count cannot exceed contractor_limit")
+        for name in ("error_rate", "catch_rate", "template_error_rate", "contractor_ramp_pct"):
+            value = getattr(self, name)
+            if not 0 <= value <= 1:
+                raise ValueError(f"{name} must be between 0 and 1")
+        for name in ("permanent_rate", "contractor_full_rate", "contractor_cost_per_day", "automation_rate"):
+            if getattr(self, name) < 0:
+                raise ValueError(f"{name} must be non-negative")
+        if self.template_lead_basis not in {"Calendar", "Working"}:
+            raise ValueError("template_lead_basis must be 'Calendar' or 'Working'")
+
 
 def daterange(start: date, end: date) -> List[date]:
     days = (end - start).days
@@ -180,7 +198,6 @@ def run_model(p: Params, clients: Iterable[Client] = BASE_CLIENTS) -> dict:
     bad_events: List[dict] = []
     ecard_by_origin: Dict[str, float] = {}
     seq = 0
-    cumulative_ecards = 0
     cumulative_uploads = 0
     cumulative_processed = 0
     total_cost = 0.0
@@ -370,8 +387,6 @@ def run_model(p: Params, clients: Iterable[Client] = BASE_CLIENTS) -> dict:
                     "count": bad_uploads,
                 }
             )
-        if good_uploads > 0 and d + timedelta(days=p.endorsement_days + p.ecard_days) <= p.ecard_cutoff:
-            cumulative_ecards += good_uploads
         cumulative_uploads += total_uploads
         cumulative_processed += processed_total
 
@@ -429,7 +444,7 @@ def run_model(p: Params, clients: Iterable[Client] = BASE_CLIENTS) -> dict:
                 "total_uploads": total_uploads,
                 "cumulative_uploads": cumulative_uploads,
                 "cumulative_processed": cumulative_processed,
-                "ecards_cumulative": cumulative_ecards,
+                "ecards_cumulative": 0.0,
             }
         )
 
@@ -446,6 +461,12 @@ def run_model(p: Params, clients: Iterable[Client] = BASE_CLIENTS) -> dict:
         row["endorsements"] = endorsements_by_date.get(row["date"], 0.0)
         row["ecards"] = ecards_by_date.get(row["date"], 0.0)
         row["rejections"] = rejections_by_date.get(row["date"], 0.0)
+
+    # This is an issuance-date cumulative, not an upload-date cumulative.
+    issued_to_date = 0.0
+    for row in rows:
+        issued_to_date += row["ecards"]
+        row["ecards_cumulative"] = issued_to_date
 
     ecards_by_cutoff = sum(v for k, v in ecards_by_date.items() if k <= p.ecard_cutoff)
     ecards_after_cutoff = sum(v for k, v in ecards_by_date.items() if k > p.ecard_cutoff)

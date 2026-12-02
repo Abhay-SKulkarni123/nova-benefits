@@ -30,7 +30,7 @@ def with_template(ids: List[str]) -> Tuple[Dict[str, bool], Dict[str, date]]:
 def contractor_search() -> List[dict]:
     results = []
     for count in range(0, 11):
-        for decision_offset in range(0, 36):
+        for decision_offset in range(0, 42):
             decision = date(2027, 2, 15) + timedelta(days=decision_offset)
             p = base_params()
             p.scenario_name = f"Contractor {count} {decision}"
@@ -54,7 +54,7 @@ def contractor_search() -> List[dict]:
 
 def automation_search() -> List[dict]:
     results = []
-    for offset in range(0, 36):
+    for offset in range(0, 42):
         req = date(2027, 2, 15) + timedelta(days=offset)
         p = base_params()
         p.scenario_name = f"Automation {req}"
@@ -79,6 +79,7 @@ def automation_search() -> List[dict]:
 
 def template_search(candidates: List[str], k: int = 5) -> List[dict]:
     results = []
+    baseline_ecards = run_model(base_params())["summary"]["ecards_by_cutoff"]
     for ids in combinations(candidates, k):
         templates, sends = with_template(list(ids))
         p = base_params()
@@ -92,7 +93,7 @@ def template_search(candidates: List[str], k: int = 5) -> List[dict]:
                 "clients": ids,
                 "ecards": s["ecards_by_cutoff"],
                 "misses": s["remaining_by_cutoff"],
-                "saved": s["ecards_by_cutoff"] - 30180.075,
+                "saved": s["ecards_by_cutoff"] - baseline_ecards,
                 "peak": s["peak_backlog"],
                 "peak_date": s["peak_backlog_date"],
             }

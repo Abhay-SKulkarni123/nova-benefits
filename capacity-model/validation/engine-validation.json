@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "python_unit_tests": {
+    "passed": 12,
+    "failed": 0,
+    "command": "python -m unittest model.test_model_engine -v"
+  },
+  "engine_calendar_days": 46,
+  "daily_engine_workbook_field_comparisons": 782,
+  "daily_reconciliation_mismatches": 0,
+  "maximum_absolute_daily_difference": 3.001332515850663e-11,
+  "workbook_formula_audit": [
+    {
+      "sheet": "Inputs",
+      "formula_errors": 0,
+      "examples": ""
+    },
+    {
+      "sheet": "Client Schedule",
+      "formula_errors": 0,
+      "examples": ""
+    },
+    {
+      "sheet": "Daily Model",
+      "formula_errors": 0,
+      "examples": ""
+    },
+    {
+      "sheet": "FIFO Ledger",
+      "formula_errors": 0,
+      "examples": ""
+    },
+    {
+      "sheet": "Results",
+      "formula_errors": 0,
+      "examples": ""
+    },
+    {
+      "sheet": "Checks",
+      "formula_errors": 0,
+      "examples": ""
+    }
+  ],
+  "integrity_checks": {
+    "passed": 26,
+    "failed": 0,
+    "details": [
+      {
+        "check": "Client rows",
+        "status": "PASS"
+      },
+      {
+        "check": "Total lives",
+        "status": "PASS"
+      },
+      {
+        "check": "No negative backlog",
+        "status": "PASS"
+      },
+      {
+        "check": "No negative processed",
+        "status": "PASS"
+      },
+      {
+        "check": "Processed <= available",
+        "status": "PASS"
+      },
+      {
+        "check": "Processed <= capacity",
+        "status": "PASS"
+      },
+      {
+        "check": "Uploads = good + bad",
+        "status": "PASS"
+      },
+      {
+        "check": "Uploads = processed - caught",
+        "status": "PASS"
+      },
+      {
+        "check": "Bad uploads = missed errors",
+        "status": "PASS"
+      },
+      {
+        "check": "Cumulative e-cards <= total lives",
+        "status": "PASS"
+      },
+      {
+        "check": "Final cumulative e-cards = daily sum",
+        "status": "PASS"
+      },
+      {
+        "check": "E-cards = good upload 5 days earlier",
+        "status": "PASS"
+      },
+      {
+        "check": "Endorsements = good upload 4 days earlier",
+        "status": "PASS"
+      },
+      {
+        "check": "Original arrivals = total lives",
+        "status": "PASS"
+      },
+      {
+        "check": "Opening backlog starts at zero",
+        "status": "PASS"
+      },
+      {
+        "check": "Queue balance",
+        "status": "PASS"
+      },
+      {
+        "check": "Template selections <= limit",
+        "status": "PASS"
+      },
+      {
+        "check": "Template lead time respected",
+        "status": "PASS"
+      },
+      {
+        "check": "Template eligible <= limit",
+        "status": "PASS"
+      },
+      {
+        "check": "Contractor count <= limit",
+        "status": "PASS"
+      },
+      {
+        "check": "Contractor cost on Sundays = 0",
+        "status": "PASS"
+      },
+      {
+        "check": "Sunday capacity = 0",
+        "status": "PASS"
+      },
+      {
+        "check": "Automation go-live after day 10",
+        "status": "PASS"
+      },
+      {
+        "check": "FIFO ledger total = processed total",
+        "status": "PASS"
+      },
+      {
+        "check": "No cohort processed more than its count",
+        "status": "PASS"
+      },
+      {
+        "check": "Last safe upload input matches calculation",
+        "status": "PASS"
+      }
+    ]
+  },
+  "active_scenario": {
+    "contractors": 8,
+    "contractor_decision_date": "2027-03-06",
+    "contractor_first_productive": "2027-03-11",
+    "template_clients": [
+      "Client W",
+      "Client Y",
+      "Client A",
+      "Client B",
+      "Client C"
+    ],
+    "automation_request_date": "2027-02-15",
+    "automation_go_live": "2027-03-12",
+    "contractor_cost_inr": 259200.0,
+    "ecards_by_2027_03_31": 44820.0,
+    "lives_without_ecard_by_2027_03_31": 180.0,
+    "deadline_met": false,
+    "last_upload": "2027-03-30",
+    "peak_backlog": 5708.4,
+    "peak_backlog_date": "2027-03-18"
+  },
+  "alternative_2027_04_01_cutoff": {
+    "ecards": 44895.4416,
+    "remaining": 104.5584
+  },
+  "recalculation": {
+    "application": "LibreOffice",
+    "version": "25.2.3.2",
+    "formula_errors": 0
+  }
+}

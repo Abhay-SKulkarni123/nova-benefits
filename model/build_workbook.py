@@ -459,27 +459,22 @@ def build_daily_model(wb, IN):
             row=r, column=5,
             value=f"=SUMIFS('Client Schedule'!$B$5:$B$29,'Client Schedule'!$C$5:$C$29,$A{r})",
         )
-        ws.cell(
-            row=r, column=6,
-            value=(
-                f'=IF($D{r}>3,${DM["caught_orig_tpl"]}{r-3},0)'
-                f'+IF($D{r}>7,${DM["missed_orig_tpl"]}{r-7},0)'
-            ),
-        )
-        ws.cell(
-            row=r, column=7,
-            value=(
-                f'=IF($D{r}>3,${DM["caught_orig_non"]}{r-3},0)'
-                f'+IF($D{r}>7,${DM["missed_orig_non"]}{r-7},0)'
-            ),
-        )
+        caught_tpl_ref = f'${DM["caught_orig_tpl"]}{r-3}' if di > 3 else "0"
+        missed_tpl_ref = f'${DM["missed_orig_tpl"]}{r-7}' if di > 7 else "0"
+        caught_non_ref = f'${DM["caught_orig_non"]}{r-3}' if di > 3 else "0"
+        missed_non_ref = f'${DM["missed_orig_non"]}{r-7}' if di > 7 else "0"
+        caught_corr_tpl_ref = f'${DM["caught_corr1_tpl"]}{r-3}' if di > 3 else "0"
+        missed_corr_tpl_ref = f'${DM["missed_corr1_tpl"]}{r-7}' if di > 7 else "0"
+        caught_corr_non_ref = f'${DM["caught_corr1_non"]}{r-3}' if di > 3 else "0"
+        missed_corr_non_ref = f'${DM["missed_corr1_non"]}{r-7}' if di > 7 else "0"
+        ws.cell(row=r, column=6, value=f'={caught_tpl_ref}+{missed_tpl_ref}')
+        ws.cell(row=r, column=7, value=f'={caught_non_ref}+{missed_non_ref}')
         ws.cell(
             row=r, column=8,
             value=(
                 f'=IF(AND(Inputs!$C${IN["re_error_enabled"]}="Yes",'
                 f'Inputs!$C${IN["max_correction_loops"]}>=2),'
-                f'IF($D{r}>3,${DM["caught_corr1_tpl"]}{r-3},0)'
-                f'+IF($D{r}>7,${DM["missed_corr1_tpl"]}{r-7},0),0)'
+                f'{caught_corr_tpl_ref}+{missed_corr_tpl_ref},0)'
             ),
         )
         ws.cell(
@@ -487,8 +482,7 @@ def build_daily_model(wb, IN):
             value=(
                 f'=IF(AND(Inputs!$C${IN["re_error_enabled"]}="Yes",'
                 f'Inputs!$C${IN["max_correction_loops"]}>=2),'
-                f'IF($D{r}>3,${DM["caught_corr1_non"]}{r-3},0)'
-                f'+IF($D{r}>7,${DM["missed_corr1_non"]}{r-7},0),0)'
+                f'{caught_corr_non_ref}+{missed_corr_non_ref},0)'
             ),
         )
         ws.cell(row=r, column=10, value=f'=SUM($E{r}:$I{r})')
@@ -747,13 +741,20 @@ def build_fifo_ledger(wb, DM):
         ws.cell(row=r, column=9, value="=0" if i == 0 else f"=${get_column_letter(10)}{r - 1}")
         ws.cell(row=r, column=10, value=f"=${get_column_letter(9)}{r}+${get_column_letter(7)}{r}")
         for di, col in LEDGER_DAY_COLS.items():
+            d = MODEL_START + timedelta(days=di - 1)
             dmr = 4 + di
             prev = "0" if di == 1 else f"'Daily Model'!${DM['cum_processed']}{dmr - 1}"
-            ws.cell(
-                row=r,
-                column=11 + di - 1,
-                value=f"=MAX(0,MIN($J{r},'Daily Model'!${DM['cum_processed']}{dmr})-MAX($I{r},{prev}))",
-            )
+            # A cohort cannot be allocated before its ready date. Omitting future
+            # cohorts from earlier-day formulas prevents a circular dependency:
+            # today's caught errors create future correction cohorts.
+            if spec["ready"] > d:
+                allocation_formula = "=0"
+            else:
+                allocation_formula = (
+                    f"=MAX(0,MIN($J{r},'Daily Model'!${DM['cum_processed']}{dmr})"
+                    f"-MAX($I{r},{prev}))"
+                )
+            ws.cell(row=r, column=11 + di - 1, value=allocation_formula)
         ws.cell(row=r, column=LEDGER_TOTAL_INDEX, value=f"=SUM({LEDGER_DAY_COLS[1]}{r}:{LEDGER_DAY_COLS[46]}{r})")
         for col in range(1, len(headers) + 1):
             cell = ws.cell(row=r, column=col)
@@ -827,7 +828,7 @@ def build_results(wb, IN, DM, scenario_rows):
         ("automation_day1", "Automation build day 1", f"=Inputs!$C${IN['automation_day1']}", "date", "yyyy-mm-dd"),
         ("automation_day10", "Automation build day 10", f"=Inputs!$C${IN['automation_day10']}", "date", "yyyy-mm-dd"),
         ("automation_go_live", "Automation go-live", f"=Inputs!$C${IN['automation_go_live']}", "date", "yyyy-mm-dd"),
-        ("template_clients", "HR template clients selected", "=TEXTJOIN(\", \",TRUE,'Client Schedule'!$M$5:$M$29)", "clients", None),
+        ("template_clients", "HR template clients selected", '=IF(COUNTIF(\'Client Schedule\'!$M$5:$M$29,"?*")=0,"None","See Client Schedule tab")', "clients", None),
         ("error_reduction", "Estimated initial error reduction", f"=SUMPRODUCT('Client Schedule'!$B$5:$B$29,(Inputs!$C${IN['error_rate']}-'Client Schedule'!$K$5:$K$29))", "records", "#,##0.0"),
         ("peak", "Peak backlog", f'=MAX(\'Daily Model\'!${DM["closing_queue"]}$5:${DM["closing_queue"]}$50)', "records", "#,##0.0"),
         ("peak_date", "Peak backlog date", f'=INDEX(\'Daily Model\'!$A$5:$A$50,MATCH(MAX(\'Daily Model\'!${DM["closing_queue"]}$5:${DM["closing_queue"]}$50),\'Daily Model\'!${DM["closing_queue"]}$5:${DM["closing_queue"]}$50,0))', "date", "yyyy-mm-dd"),

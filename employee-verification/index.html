@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>Check your cover details</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17202b;background:#f5f7fa}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:720px;margin:0 auto;padding:22px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-weight:800;letter-spacing:-.03em}.demo{font-size:12px;background:#fff2d9;color:#7a4d00;padding:6px 10px;border-radius:99px;font-weight:700}
+.hero{background:#142b45;color:white;border-radius:22px;padding:24px;margin-bottom:16px}.eyebrow{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.hero h1{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:10px 0}.hero p{color:#dce7f2;line-height:1.5;margin:8px 0 18px}.progress-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.track{height:9px;border-radius:20px;background:#52677e;overflow:hidden}.bar{height:100%;width:78%;background:#8fe0bd;border-radius:20px}
+.card{background:white;border:1px solid #e4e9ef;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(22,42,64,.04)}h2{font-size:19px;margin:0 0 5px}.sub{color:#637184;font-size:13px;line-height:1.45;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:#5b6878;font-weight:700}.field input,.field select{width:100%;border:1px solid #d6dee8;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#17202b;min-width:0}
+.dependent{border:1px solid #e5eaf0;border-radius:13px;padding:13px;margin:10px 0}.dep-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:14px}.link{border:0;background:none;color:#a23b3b;font-weight:700;cursor:pointer}
+button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:750;cursor:pointer}.primary{background:#146c53;color:white;width:100%}.secondary{background:#edf3f7;color:#203348}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1}.notice{font-size:12px;color:#687789;line-height:1.5;margin-top:12px}.success{display:none;background:#e7f7ef;color:#155b3c;padding:13px;border-radius:12px;margin-top:12px;font-weight:650}.footer{text-align:center;color:#738093;font-size:12px;margin-top:22px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:20px}.card{padding:16px}.wrap{padding:14px 12px 36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">BENEFITS CHECK</div><div class="demo">DEMO DATA ONLY</div></div>
+  <section class="hero">
+    <div class="eyebrow">Your health cover · 2027</div>
+    <h1>Quick check. Less back-and-forth.</h1>
+    <p>Confirm your details and dependents before your HR team sends the renewal file. It should take about two minutes.</p>
+    <div class="progress-head"><span>Your team has verified</span><strong>78%</strong></div>
+    <div class="track"><div class="bar"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Your details</h2>
+    <p class="sub">Please check the sample information below. This demonstration contains fictional data.</p>
+    <div class="grid">
+      <div class="field"><label for="employee">Employee ID</label><input id="employee" value="DEMO-1042" readonly></div>
+      <div class="field"><label for="member">Member ID</label><input id="member" value="MEM-1042" readonly></div>
+    </div>
+    <div class="field"><label for="name">Full name</label><input id="name" value="Aarav Mehta" autocomplete="name"></div>
+    <div class="grid">
+      <div class="field"><label for="dob">Date of birth</label><input id="dob" type="date" value="1994-06-18"></div>
+      <div class="field"><label for="type">Member type</label><select id="type"><option>Employee</option></select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dependents</h2>
+    <p class="sub">Add only the people who should be included in this fictional demo record.</p>
+    <div id="dependents"></div>
+    <button class="secondary" id="add" type="button">+ Add a dependent</button>
+  </section>
+
+  <section class="card">
+    <h2>Ready to confirm?</h2>
+    <p class="sub">Submitting marks this sample profile as checked. It does not activate insurance coverage or send data anywhere.</p>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:14px 0"><input id="confirm" type="checkbox" style="margin-top:3px"> I have reviewed the details shown above.</label>
+    <button class="primary" id="submit" type="button">Confirm my details</button>
+    <div class="success" id="success" role="status">Thanks — your demo profile is marked as verified. You can now export the sample file for HR.</div>
+    <p class="notice">Privacy guardrail: never enter diagnoses, medical history, claims or other health information. A real service would require authentication, access controls, encryption, retention rules and privacy review.</p>
+  </section>
+
+  <section class="card">
+    <h2>HR sample export</h2>
+    <p class="sub">Download a clean CSV with one row per covered person. All values are fictional.</p>
+    <button class="secondary" id="export" type="button">Download CSV</button>
+  </section>
+  <div class="footer">A concept prototype · Local browser only · No data is transmitted</div>
+</div>
+<script>
+const deps = [
+  {name:"Anaya Mehta",dob:"2018-09-02",relationship:"Child"}
+];
+const depRoot=document.getElementById("dependents");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderDeps(){
+  depRoot.innerHTML="";
+  deps.forEach((d,i)=>{
+    const el=document.createElement("div");el.className="dependent";
+    el.innerHTML=`<div class="dep-head"><span>Dependent ${i+1}</span><button class="link" type="button" data-remove="${i}">Remove</button></div>
+      <div class="field"><label>Name</label><input data-field="name" data-index="${i}" value="${esc(d.name)}"></div>
+      <div class="grid"><div class="field"><label>Date of birth</label><input type="date" data-field="dob" data-index="${i}" value="${esc(d.dob)}"></div>
+      <div class="field"><label>Relationship</label><select data-field="relationship" data-index="${i}">${["Spouse","Child","Other eligible dependent"].map(x=>`<option ${d.relationship===x?"selected":""}>${x}</option>`).join("")}</select></div></div>`;
+    depRoot.appendChild(el);
+  });
+}
+depRoot.addEventListener("input",e=>{const i=e.target.dataset.index,f=e.target.dataset.field;if(i!==undefined&&f)deps[Number(i)][f]=e.target.value;});
+depRoot.addEventListener("change",e=>{const i=e.target.dataset.index,f=e.target.dataset.field;if(i!==undefined&&f)deps[Number(i)][f]=e.target.value;});
+depRoot.addEventListener("click",e=>{const i=e.target.dataset.remove;if(i!==undefined){deps.splice(Number(i),1);renderDeps();}});
+document.getElementById("add").addEventListener("click",()=>{deps.push({name:"",dob:"",relationship:"Child"});renderDeps();});
+document.getElementById("submit").addEventListener("click",()=>{
+  if(!document.getElementById("confirm").checked){alert("Please confirm that you reviewed the sample details.");return;}
+  document.getElementById("success").style.display="block";
+});
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+document.getElementById("export").addEventListener("click",()=>{
+  const rows=[["member_id","employee_id","member_type","full_name","date_of_birth","relationship","verification_status"]];
+  const emp=document.getElementById("employee").value, member=document.getElementById("member").value;
+  const status=document.getElementById("confirm").checked?"Verified":"Pending";
+  rows.push([member,emp,"Employee",document.getElementById("name").value,document.getElementById("dob").value,"Self",status]);
+  deps.forEach((d,i)=>rows.push([`${member}-D${i+1}`,emp,"Dependent",d.name,d.dob,d.relationship,status]));
+  const csv=rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="demo-employee-verification.csv";a.click();URL.revokeObjectURL(url);
+});
+renderDeps();
+</script>
+</body>
+</html>
