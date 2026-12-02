@@ -1,10 +1,10 @@
 # Decision Log
 
-No final Phase 1 decisions have been made.
+**Status:** Phase 0 human-review conventions U1–U11 are approved. Phase 1 implementation and validation are complete. Phase 2 model-backed recommendations are recorded separately in `decisions/phase-2-decision-log.md`.
 
 ## Phase 0 human review — approved conventions (2026-12-02)
 
-**Status:** Approved by the human reviewer on 2026-12-02. These are approved modelling conventions/assumptions, not assignment requirements. Phase 1 has not started.
+**Status:** Approved by the human reviewer on 2026-12-02. These are approved modelling conventions/assumptions, not assignment requirements. Phase 1 implementation and validation are complete. Phase 2 recommendations are recorded separately and do not change these approved modelling conventions.
 
 | ID | Approved decision | Classification | Base / alternative status | Human decision |
 |---|---|---|---|---|
@@ -34,6 +34,10 @@ Other alternatives documented in `decisions/open-questions.md` remain available 
 
 - **U9 — submission clock:** the 72-hour deadline starts at the actual assignment email receipt timestamp. This is a manual/configurable input for submission timing and does not affect the capacity model.
 
-## Approved decisions
+## Phase status
 
-All Phase 0 review decisions above are approved. No Phase 1 decision has been made.
+- **Phase 0:** source review and U1–U11 human decisions approved.
+- **Phase 1:** implementation and validation complete; evidence is in `capacity-model/validation/README.md`.
+- **Phase 2:** model-backed operational recommendations are recorded in `decisions/phase-2-decision-log.md`.
+
+All Phase 0 review decisions above remain approved. Phase 1 implementation and validation are complete. Phase 2 recommendations are recorded in `decisions/phase-2-decision-log.md`.
