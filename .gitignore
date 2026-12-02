@@ -1,0 +1,31 @@
+# Reference assignment PDF (retained locally, never committed)
+/reference/*.pdf
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Expo/local build output
+.expo/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
