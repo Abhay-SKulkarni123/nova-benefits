@@ -2,7 +2,7 @@
 
 ## Status
 
-**Approved assumptions exist for Phase 1.** Phase 0 human review approved U1–U11 on 2026-12-02. No Phase 1 work has started. The approved assumptions below are visibly separate from facts explicitly stated in the assignment.
+**Phase 0 human-review conventions U1–U11 were approved on 2026-12-02. Phase 1 implementation and validation are complete. Phase 2 model-backed recommendations have been prepared.** The approved assumptions below are visibly separate from facts explicitly stated in the assignment.
 
 ## Approved assumptions (not facts)
 
@@ -28,35 +28,39 @@
 
 ## Confirmed facts (not assumptions)
 
-| Fact | Confirmed value | Source |
-|---|---|---|
-| Scenario date | Monday, 15 February 2027 | p1 |
-| Client count | 25 corporate clients | p1, p2-3 |
-| Total lives | 45,000 | p1, p3 |
-| Policy start | Thursday, 1 April 2027 | p1 |
-| E-card deadline | Every life must have an active e-card by 1 April | p1 |
-| Ops associates today | 6 | p3 |
-| Validation and upload rate | 300 records per associate per day | p3 |
-| Ops working days | Monday to Saturday (Sunday off) | p3 |
-| Same-day rule | Records validated on a day are uploaded that day; excess carries to the next working day | p3 |
-| Queue order | First in, first out, unless a different order is chosen | p3 |
-| Error rate on arrival | 15% of records | p3 |
-| Error detection | 80% of erroneous records caught | p3 |
-| Caught-error return | Corrected record returns 3 calendar days later and must be validated again | p4 |
-| Missed-error rejection | Rejected at endorsement, 4 days after upload; returns 3 days later and must be validated again | p4 |
-| Upload to endorsement | 4 calendar days | p4 |
-| Endorsement to e-card | 1 calendar day | p4 |
-| Contract associates | Productive 5 calendar days after hiring decision; 50% productivity for first 6 working days, then 100%; max 10; ₹1,800 per person per working day, paid from first productive day until 31 March | p4 |
-| HR validation template | KAM sends self-check template; if sent at least 7 days before the client's data date, error rate drops from 15% to 6%; max 5 clients in total | p4 |
-| Bulk validation automation | Request on any day; build starts on request date or Monday 1 March, whichever is later; 10 working days (Monday–Saturday); once live, every associate handles 450 records per day | p4 |
-| Client schedule | 25 clients, in data-arrival order, with Client, Lives, Data expected, Insurer; total 45,000 | p2-3 |
-| Submission | Email one reply to hari_shankar@nova-benefits.com within 72 hours; deliverables table applies | p7-8 |
+| Fact | Confirmed value |
+|---|---|
+| Scenario date | Monday, 15 February 2027 |
+| Client count | 25 corporate clients |
+| Total lives | 45,000 |
+| Policy start | Thursday, 1 April 2027 |
+| E-card deadline | Every life must have an active e-card by 1 April |
+| Ops associates today | 6 |
+| Validation and upload rate | 300 records per associate per day |
+| Ops working days | Monday to Saturday (Sunday off) |
+| Same-day rule | Records validated on a day are uploaded that day; excess carries to the next working day |
+| Queue order | First in, first out, unless a different order is chosen |
+| Error rate on arrival | 15% of records |
+| Error detection | 80% of erroneous records caught |
+| Caught-error return | Corrected record returns 3 calendar days later and must be validated again |
+| Missed-error rejection | Rejected at endorsement, 4 days after upload; returns 3 days later and must be validated again |
+| Upload to endorsement | 4 calendar days |
+| Endorsement to e-card | 1 calendar day |
+| Contract associates | Productive 5 calendar days after hiring decision; 50% productivity for first 6 working days, then 100%; max 10; ₹1,800 per person per working day until 31 March |
+| HR validation template | If sent at least 7 days before the client's data date, error rate drops from 15% to 6%; maximum 5 clients |
+| Bulk validation automation | Request any day; build starts on request date or 1 March, whichever is later; 10 working days (Monday–Saturday); once live, each associate handles 450 records/day |
+| Submission | One email reply within 72 hours; actual receipt timestamp determines deadline |
+
+## Phase 1 and Phase 2 status
+
+- **Phase 1:** engine, workbook builder and workbook have been repaired and validated. The validation README and machine-readable evidence are in `capacity-model/validation/`.
+- **Phase 2:** model-backed recommendations are recorded in `decisions/2-decision-log.md`; they do not alter U1–U11.
+- **Phase 3:** do not mark complete until the final submission narrative, prototype explanation and genuine AI chat share URLs have been checked.
 
 ## Assumption protocol
 
 Any new assumption must:
-
 1. Be necessary to proceed.
-2. Be recorded here with the exact assumption, rationale, and affected model inputs or decisions.
+2. Be recorded here with the exact assumption, rationale and affected model inputs or decisions.
 3. Link to the relevant approved decision in `decisions/decision-log.md`.
-4. Be reflected in the submission's Assumptions section, as required by the brief (p1).
+4. Be reflected in the submission's Assumptions section.

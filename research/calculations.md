@@ -1,58 +1,109 @@
-# Calculations
+# Calculations and model results
 
-**Scope:** simple calculations supported by the assignment and the approved Phase 0 conventions. This file does **not** contain a baseline outcome, an optimized plan, a last-safe-day model result, a hiring recommendation, or any strategic recommendation.
+**Scope:** source arithmetic, approved conventions and validated outputs from the Phase 1 Python engine and recalculated workbook. Source facts and modelling assumptions are identified separately.
 
-**Source:** `reference/Nova-Benefits.pdf`.
+**Source:** `reference/Nova-Benefits.pdf` (8 pages).
 
-## Calculation register
+## Source arithmetic and approved-convention calculations
 
-| ID | Calculation | Inputs (source) | Formula | Result | Status |
-|---|---|---|---|---|---|
-| C1 | Client count | 25 schedule rows (p2-3) | Count rows | **25 clients** | Confirmed and verified |
-| C2 | Total lives | Client lives in the schedule (p2-3) | Sum of lives | **45,000 lives** | Confirmed and verified |
-| C3 | Permanent daily validation capacity | 6 associates (p3); 300 records per associate per day (p3) | 6 × 300 | **1,800 records per working day** | Confirmed |
-| C4 | Straight-through upload-to-e-card time | 4 calendar days upload to endorsement (p4); 1 calendar day endorsement to e-card (p4) | 4 + 1 | **5 calendar days from upload to e-card** | Confirmed arithmetic; day-count convention to be applied consistently in Phase 1 |
-| C5 | Caught-error return time | Corrected record returns after send-back (p4) | Input | **3 calendar days** | Confirmed input |
-| C6 | Missed-error return after original upload | 4 calendar days from upload to rejection (p4); 3 calendar days from rejection to return (p4) | 4 + 3 | **7 calendar days from original upload to corrected record return** | Confirmed arithmetic; excludes revalidation, re-upload, endorsement, and e-card after return |
-| C7 | Error counts — approved U2 base convention: 1 record = 1 life | 45,000 lives; 15% error rate; 80% caught (p3) | 45,000 × 0.15; 6,750 × 0.80; 6,750 × 0.20 | **6,750 erroneous records; 5,400 caught; 1,350 missed** | Confirmed under approved U2 convention; `r` alternative not base |
-| C8 | Contract associate productivity — approved U4 convention: 100% = 300 records/day | 300 records per associate per day (p3); 50% for first 6 working days; 100% thereafter (p4) | 300 × 0.50; 300 × 1.00 | **150 records/day during ramp; 300 records/day after ramp** | Confirmed under approved U4 convention |
-| C9 | HR-template error-rate effect | 15% baseline; 6% with timely template (p4) | 15% − 6% | **9 percentage-point reduction per eligible client** | Confirmed; client selection is deferred |
-| C10 | Automation capacity rate | Once live (p4) | Input | **450 records per associate per day** | Confirmed input |
-| C11 | Contract staffing cost rate | Contract terms (p4) | Input | **₹1,800 per person per working day** | Confirmed input; total plan cost not calculated |
+| ID | Calculation | Formula | Result | Status |
+|---|---|---|---|---|
+| C1 | Client count | Count schedule rows | **25 clients** | Verified against source schedule |
+| C2 | Total lives | Sum scheduled lives | **45,000 lives** | Verified against source schedule |
+| C3 | Permanent daily validation capacity | 6 × 300 | **1,800 records per working day** | Source arithmetic |
+| C4 | Straight-through upload-to-e-card time | 4 calendar days + 1 calendar day | **5 calendar days from upload to e-card** | Source arithmetic; U3 applies the base cutoff convention |
+| C5 | Caught-error return time | Given turnaround | **3 calendar days** | Source input |
+| C6 | Missed-error return after original upload | 4 + 3 calendar days | **7 calendar days** | Source arithmetic; excludes revalidation and subsequent insurer processing |
+| C7 | Initial error counts under U2 | 45,000 × 15%; then 80% caught | **6,750 erroneous; 5,400 caught; 1,350 missed** | Calculated under approved assumption 1 record = 1 life |
+| C8 | Contractor productivity under U4 | 300 × 50%; 300 × 100% | **150/day during ramp; 300/day after ramp** | Calculated under approved convention |
+| C9 | HR-template effect | 15% − 6% | **9 percentage-point reduction** | Source arithmetic |
+| C10 | Automated full productivity | Given rate | **450 records per associate per working day** | Source input |
+| C11 | Contractor daily cost | Given rate | **₹1,800 per contractor per working day** | Source input |
 
-## Notes on the calculations using approved conventions
+## Validated recommended scenario
 
-- **C7** is shown because the arithmetic is simple. The brief uses “lives” and “records” but does not explicitly state that one record equals one life. U2 was approved as the base convention **1 record = 1 life**, so C7 is calculated under that approved convention. This is an assumption, not a source fact. If records per life differ, the documented `r = records/life` alternative applies.
-- **C8** is shown because the brief states 50% and 100% productivity but does not explicitly state the 100% baseline in the contract-associate row. U4 was approved as **100% = 300 records/day**, so C8 uses that approved base convention. This is an assumption, not a source fact.
-- **C9** is per eligible client. No aggregate effect is calculated because selecting the five template clients is a Phase 1 decision.
-- **C4** and **C6** are arithmetic on the stated turnarounds. They are not baseline or optimized outcomes.
+| Item | Model result |
+|---|---:|
+| Contractors | 8 |
+| Hiring decision deadline | 6 March 2027 |
+| First productive day | 11 March 2027 |
+| HR template clients | A, B, C, R and W |
+| Automation request | 15 February 2027 |
+| Automation go-live | 12 March 2027 |
+| Contractor cost through 31 March | **₹259,200** |
+| E-cards by 31 March | **44,820** |
+| Lives without e-card by 31 March | **180** |
+| Last upload date in the model | 30 March 2027 |
+| Peak backlog | **5,708.4 records on 18 March** |
 
-## Explicitly not calculated yet
+The recommended scenario does **not** meet the 45,000-life deadline by itself. The residual exposure is 180 lives.
 
-The following are intentionally deferred to Phase 1:
+## Contractor-count comparison
 
-- Baseline lives without an e-card on 1 April.
-- Model-derived last safe upload date. The approved U3 base convention is 26 March 2027; the 27 March alternative is not base.
-- Model-derived last safe arrival date for a record that contains an error.
-- Chosen-plan lives missed.
-- Contract-associate hiring count or total staffing cost.
-- HR-template client selection or aggregate error reduction.
-- Automation request decision or lives saved versus hiring.
-- Queue-priority policy for corrected records.
-- Any optimized plan or recommendation.
+| Contractors | E-cards by 31 March | Lives without e-card | Contractor cost |
+|---:|---:|---:|---:|
+| 6 | 44,778.81 | 221.19 | ₹194,400 |
+| 7 | 44,816.30 | 183.70 | ₹226,800 |
+| 8 | 44,820.00 | 180.00 | ₹259,200 |
+| 9 | 44,820.00 | 180.00 | ₹291,600 |
+| 10 | 44,820.00 | 180.00 | ₹324,000 |
 
-## Verification
+Eight contractors are the minimum tested count that reaches the maximum modelled result by the cutoff. Adding a ninth or tenth contractor increases cost without improving the modelled e-card count.
 
-The client count and total lives were independently verified by `research/verify_client_schedule.py`, which re-extracts the schedule from the PDF and compares it with `research/client-schedule.csv`.
+## Five-day-late hiring sensitivity
 
-Verified output:
+If the contractor decision slips from 6 March to 11 March:
+- First productive day moves from 11 March to 16 March.
+- Forecast e-cards fall to **44,630.80**.
+- Forecast lives without e-card rise to **369.20**.
+- Contractor cost becomes **₹201,600**.
+- Peak backlog rises to **9,489.50 records on 22 March**.
+- Last upload moves to 31 March.
 
-```text
-PDF pages: 8
-PDF schedule rows parsed: 25
-PDF total lives: 45,000
-CSV rows: 25
-CSV total lives: 45,000
-CSV matches PDF in order/lives/dates/insurers: True
-Result: PASS
-```
+## HR-template selection
+
+The model evaluates all **15,504** five-client combinations among the 20 clients eligible under the approved seven-calendar-day lead-time convention. Multiple combinations tie on the modelled e-card result. Clients **A, B, C, R and W** are the selected tie-break set; it is not uniquely optimal.
+
+Latest send dates:
+- Client R: 25 February 2027.
+- Client W: 4 March 2027.
+- Client A: 11 March 2027.
+- Client B: 13 March 2027.
+- Client C: 15 March 2027.
+
+## Automation comparison
+
+With eight contractors and the selected templates, automation:
+- Adds **333.13 expected e-cards** by 31 March versus the same plan without automation.
+- Reduces peak backlog by **4,932.50 records**.
+- Advances the last upload from 1 April to 30 March.
+
+The assignment does not specify automation development cost. Approval should therefore be conditional on confirming delivery capacity and cost.
+
+## Residual risk and Plan B
+
+The 180-life residual is attributable in the model to:
+- Client B: **108 lives**.
+- Client C: **72 lives**.
+
+Plan B is targeted second-pass pre-upload QA for Clients B and C, with same-day HR correction requests and a goal of clean corrected data early enough to revalidate and upload by the 26 March base-case last safe upload. This is an operational proposal, **not** a quantified model lever, a guaranteed recovery or a claim that all errors will be detected.
+
+## Validation evidence
+
+The corrected workbook was recalculated with LibreOffice and compared against the Python engine.
+
+- Python tests: **13/13 passed**.
+- Calendar simulated: **46 days**.
+- Daily engine/workbook comparisons: **782**.
+- Daily comparison mismatches above tolerance: **0**.
+- Workbook formula errors: **0** across the model sheets.
+- Workbook integrity checks: **26/26 passed**.
+
+See `capacity-model/validation/README.md`, `engine-validation.json`, `daily-reconciliation.csv`, `formula-audit.csv`, `scenario-results.csv` and `scenario-comparison.csv` for the detailed evidence.
+
+## Interpretation notes
+
+1. U2 (one record per life) and U4 (contractor full rate equals 300/day) are approved conventions, not explicit source facts.
+2. Percentage-based error flows can produce fractional expected records/lives in scenario comparisons. These are planning expectations, not literal partial people.
+3. The model's last upload date is a queue outcome, not a guarantee that every uploaded record will result in an active e-card by 1 April.
+4. The base e-card cutoff is 31 March, giving 26 March as the last safe upload under the approved five-calendar-day turnaround convention. The 27 March scenario is an alternative only.

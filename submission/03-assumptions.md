@@ -32,10 +32,23 @@ The following are approved modelling conventions, not facts stated by the assign
 - HR templates reduce error rate to 6%, subject to seven days' lead time, for at most five clients.
 - Automation takes ten working days (Monday–Saturday) and raises the full rate to 450 records per associate per day.
 
+## Validated model outcome
+
+The validated recommended scenario uses eight contractors, a hiring decision by 6 March, automation requested on 15 February and live on 12 March, and HR templates for Clients A, B, C, R and W.
+
+- Forecast e-cards by 31 March: **44,820**.
+- Lives without an e-card by 31 March: **180**.
+- Contractor cost through 31 March: **₹259,200**.
+- Last upload in the model: **30 March**.
+- Peak backlog: **5,708.4 records on 18 March**.
+
+The 180-life shortfall is not solved by the base model. The operational Plan B is targeted second-pass pre-upload QA for Clients B and C, with same-day HR correction requests. This is a proposed intervention, not a quantified model result or a guarantee.
+
 ## Important limitations
 
 1. The prototype data is synthetic and must not be populated with real employee or health information.
 2. The prototype CSV is a demonstration export, not an approved Nova or insurer integration contract.
-3. Model results quoted in the CEO summary and Part C are provisional until the workbook builder is repaired and daily outputs are independently reconciled with the Python engine.
+3. The model figures above are from the corrected, independently recalculated workbook and reconciled Python engine. See `capacity-model/validation/README.md` and the validation evidence files.
 4. The 72-hour submission deadline requires the actual email receipt timestamp; it must not be guessed.
 5. Any change to the assumptions above must be reflected in the model and the final submission.
+6. Fractional lives in scenario sensitivities are expected values from percentage-based error flows; operational execution and employee-level tracking must use whole people/records.
