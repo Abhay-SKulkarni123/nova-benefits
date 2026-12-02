@@ -1,0 +1,9 @@
+scenario,contractors,decision_date,templates,automation_request,automation_go_live,ecards_by_31_mar,lives_without_ecard,contractor_cost,peak_backlog,peak_backlog_date,last_upload,notes
+Combined recommended,8,2027-03-06,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44820.00,180.00,259200.00,5708.40,2027-03-18,2027-03-30,"Base recommendation; A/B/C/R/W selected from tied best template combinations"
+Combined without automation,8,2027-03-06,"Client A;Client B;Client C;Client R;Client W",,,"44486.8704","513.1296",259200.00,10640.8968,2027-03-22,2027-04-01,"Same contractors and templates; isolates automation's incremental value"
+6 contractors,6,2027-03-06,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44778.8065536,221.1934464,194400.00,6608.40,2027-03-18,2027-03-31,"Sensitivity by contractor count"
+7 contractors,7,2027-03-06,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44816.2992,183.7008,226800.00,6158.40,2027-03-18,2027-03-30,"Sensitivity by contractor count"
+8 contractors,8,2027-03-06,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44820.00,180.00,259200.00,5708.40,2027-03-18,2027-03-30,"Minimum count reaching maximum modelled e-card result"
+9 contractors,9,2027-03-06,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44820.00,180.00,291600.00,5258.40,2027-03-18,2027-03-30,"No additional e-cards versus 8"
+10 contractors,10,2027-03-06,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44820.00,180.00,324000.00,4808.40,2027-03-18,2027-03-30,"No additional e-cards versus 8"
+8 contractors, decision 5 days late,8,2027-03-11,"Client A;Client B;Client C;Client R;Client W",2027-02-15,2027-03-12,44630.8033536,369.1966464,201600.00,10348.0968,2027-03-22,2027-03-31,"Five-day-late decision sensitivity"
