@@ -68,7 +68,7 @@ Both cutoff paths return on Friday 26 March, so no Sunday upload is assumed. Dat
 |---|---|
 | [model/](model/) | Python engine, scenario search, test suite and workbook generator |
 | [capacity-model/validation/](capacity-model/validation/) | Reconciliation, formula audit and machine-readable validation evidence |
-| [research/](research/) | Source interpretation, assumptions, schedule, calculations and traceability |
+| [research/](research/) | Source interpretation, assumptions, schedule, calculations, traceability and AI collaboration note |
 | [decisions/](decisions/) | U1–U11 approvals, open questions and Phase 2 decision log |
 | [submission/](submission/) | Reviewer-facing submission documents and external checklist |
 | [employee-verification/](employee-verification/) | Local, synthetic-data prototype |
@@ -149,10 +149,12 @@ It recalculates KPIs, stage summary, capacity trigger, actions, trend, cohort ag
 
 The repository records this ChatGPT reference from earlier collaboration work: [AI collaboration reference](https://chatgpt.com/c/6b0ffe25-c584-83e8-9715-2b2bb50a5fe8). Public shareability has **not** been verified, and no replacement URL has been invented.
 
+The [Part C reflection](submission/02-decisions-and-plan-b.md#where-did-you-disagree-with-ai-and-why) currently explains why maximum staffing did not mean maximum modelled outcome. It is labelled **Illustrative — candidate to confirm** until the candidate verifies that the AI actually made the recommendation. Supporting rationale and the existing AI reference are in [research/ai-collaboration-log.md](research/ai-collaboration-log.md); this is not an exported or complete chat transcript.
+
 Before submitting, the candidate must:
 
 - [ ] Confirm the AI chat link opens for the intended recipient and replace it with a genuine shareable link if needed.
-- [ ] Add one genuine AI-disagreement example to Part C; the current [section](submission/02-decisions-and-plan-b.md) is explicitly awaiting candidate input.
+- [ ] Confirm whether the illustrative Part C reflection genuinely reflects the AI interaction. If confirmed, remove the illustrative label; if not, keep it marked as an example and leave the genuine-disagreement field pending.
 - [ ] Enter the actual assignment email receipt timestamp and the calculated 72-hour deadline in [submission/README.md](submission/README.md).
 - [ ] Complete the manual visual/responsive reviews listed above.
 - [ ] Confirm all attachments and links are included in one email reply to the assignment recipient.

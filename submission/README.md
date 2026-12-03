@@ -20,7 +20,7 @@
 ## External verification checklist — still candidate action
 
 - [ ] Confirm that the ChatGPT URL recorded in the root README opens for the intended recipient. It is retained only as a collaboration reference; public shareability has not been verified. If it does not open, provide a genuine shareable URL. Do not invent a replacement.
-- [ ] Add one genuine AI-disagreement example to `02-decisions-and-plan-b.md`; the current section is explicitly awaiting candidate input.
+- [ ] Confirm the illustrative AI-disagreement reflection in `02-decisions-and-plan-b.md` against the stored conversation. If it is genuine, remove the illustrative label; if not, keep it marked as an example and leave the genuine-disagreement field pending.
 - [ ] Enter the actual assignment email receipt timestamp below from the original email. Do not infer it from the project start date, repository history, or conversation date.
 - [ ] Calculate the 72-hour deadline from that timestamp and enter it below.
 - [ ] Complete a final manual visual review of the recalculated workbook's key sheets, inputs and formulas.

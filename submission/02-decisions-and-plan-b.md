@@ -67,18 +67,27 @@ The eight-contractor plan costs **₹259,200**: 8 people × 18 paid working days
 
 The model shows that nine and ten contractors produce no additional e-cards over eight by 31 March, while adding ₹32,400 and ₹64,800 respectively. The binding issue for the final 180 expected lives is the residual error and correction/insurer turnaround in Clients B and C. The recovery action should therefore target those records before upload rather than simply add general processing capacity.
 
-## Where we disagreed with AI — awaiting candidate confirmation
+## Where did you disagree with AI, and why?
 
-The assignment asks for one genuine example where human judgement differed from an AI recommendation. The repository records an AI collaboration reference and model-backed decisions, but it does not establish a specific AI recommendation that was rejected. No disagreement has been invented or attributed to AI without source evidence.
+**Illustrative — candidate to confirm.** This reflection is not yet verified as a recommendation the AI actually made, and it is not a quotation, timestamp or reconstructed chat message.
 
-**Status: AWAITING CANDIDATE INPUT — do not submit this section unchanged.** Before sending, the candidate must add one real example that states:
+### Challenging the assumption that maximum staffing means maximum outcome
 
-1. What the AI suggested.
-2. What was challenged and why.
-3. The source fact, approved assumption or model result that supported the final human decision.
-4. The operational or business consequence of choosing differently.
+During the staffing analysis, the maximum-capacity option under consideration was to hire all 10 available contractors to maximise processing capacity and reduce deadline risk. I challenged that option rather than automatically accepting maximum headcount.
 
-The candidate should keep the example factual and consistent with U1–U11 and `decisions/2-decision-log.md`.
+The model comparison showed:
+
+| Contractors | E-cards by 31 March | Contractor cost |
+|---:|---:|---:|
+| 8 | 44,820 | ₹259,200 |
+| 9 | 44,820 | ₹291,600 |
+| 10 | 44,820 | ₹324,000 |
+
+The additional contractors did not improve the modelled e-card outcome. Hiring 9 instead of 8 would add ₹32,400, while hiring 10 instead of 8 would add ₹64,800, without increasing the forecast number of e-cards.
+
+My conclusion was that the decision should be based on marginal operational benefit rather than simply maximising headcount. I selected 8 contractors as the minimum tested staffing level that reached the modelled maximum outcome, while acknowledging that the plan still left 180 lives without e-cards by 31 March.
+
+**Confirmation status: awaiting candidate confirmation.** If this genuinely reflects the candidate's interaction with AI, remove the illustrative label and retain the first-person reflection. If it does not, keep it clearly marked as an example and leave the genuine-disagreement field pending. The supporting note and existing AI reference are recorded in [research/ai-collaboration-log.md](../research/ai-collaboration-log.md).
 
 ## Model limitations
 
