@@ -6,6 +6,7 @@
     "Stage labels are derived from engine outputs (queues/backlog components), not per-record IDs."
   ],
   "active_scenario": {
+    "total_lives": 45000,
     "contractors": 8,
     "contractor_decision_date": "2027-03-06",
     "contractor_first_productive": "2027-03-11",
@@ -26,7 +27,17 @@
     "last_safe_upload": "2027-03-26",
     "ecard_cutoff": "2027-03-31",
     "peak_backlog": 5708.4,
-    "peak_backlog_date": "2027-03-18"
+    "peak_backlog_date": "2027-03-18",
+    "residual_clients": [
+      {
+        "client": "Client B",
+        "remaining": 108.00000000000182
+      },
+      {
+        "client": "Client C",
+        "remaining": 72.0
+      }
+    ]
   },
   "daily": [
     {

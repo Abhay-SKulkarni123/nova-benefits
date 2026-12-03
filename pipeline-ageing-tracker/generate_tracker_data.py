@@ -50,6 +50,16 @@ def main() -> None:
             }
         )
 
+    residual_clients = [
+        {
+            "client": c.client_id,
+            "remaining": c.lives - summary["ecards_by_origin"].get(c.client_id, 0.0),
+        }
+        for c in BASE_CLIENTS
+    ]
+    residual_clients = [r for r in residual_clients if r["remaining"] > 0.5]
+    residual_clients.sort(key=lambda r: r["remaining"], reverse=True)
+
     out = {
         "generated_by": "model.model_engine.run_model (Params: combined recommended)",
         "assumptions_notes": [
@@ -58,6 +68,7 @@ def main() -> None:
             "Stage labels are derived from engine outputs (queues/backlog components), not per-record IDs.",
         ],
         "active_scenario": {
+            "total_lives": summary["total_lives"],
             "contractors": p.contractor_count,
             "contractor_decision_date": p.contractor_decision_date.isoformat() if p.contractor_decision_date else None,
             "contractor_first_productive": summary["contractor_first_productive"].isoformat()
@@ -75,6 +86,7 @@ def main() -> None:
             "ecard_cutoff": p.ecard_cutoff.isoformat(),
             "peak_backlog": summary["peak_backlog"],
             "peak_backlog_date": summary["peak_backlog_date"].isoformat() if summary["peak_backlog_date"] else None,
+            "residual_clients": residual_clients,
         },
         "daily": [
             {

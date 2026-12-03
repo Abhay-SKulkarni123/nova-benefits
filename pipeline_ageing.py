@@ -102,7 +102,7 @@ def stage_snapshot(day: Dict[str, object], peak_backlog: float) -> Dict[str, Dic
         "validation_in_progress": float(day["processed"]),
         "hr_correction_hold": float(day["awaiting_hr"]),
         "insurer_hold": float(day["awaiting_insurer"]),
-        "awaiting_ecard": float(day["ecards"]),
+        "awaiting_ecard": float(day.get("endorsements", 0.0)),
         "ecard_issued": float(day["ecards_cumulative"]),
     }
     return {

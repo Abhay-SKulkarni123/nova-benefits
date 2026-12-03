@@ -52,20 +52,27 @@ class PipelineAgeingTests(unittest.TestCase):
             "processed": 2500,
             "awaiting_hr": 40,
             "awaiting_insurer": 180,
+            "endorsements": 30,
             "ecards": 20,
             "ecards_cumulative": 44000,
         }
         snap = stage_snapshot(day, 5708.4)
         self.assertEqual(snap["validation_in_progress"]["status"], "AMBER")
         self.assertEqual(snap["awaiting_initial_validation"]["status"], "GREEN")
+        self.assertEqual(snap["awaiting_ecard"]["value"], 30)
+        self.assertEqual(snap["ecard_issued"]["value"], 44000)
         self.assertEqual(ageing_buckets([0, 2, 3, 5, 6, 10, 11]), {"0-2": 2, "3-5": 2, "6-10": 2, "10+": 1})
 
     def test_generated_data_reconciles_with_model_totals(self):
         data = json.loads((Path(__file__).resolve().parent / "tracker-data.json").read_text(encoding="utf-8"))
         self.assertEqual(data["totals_check"]["sum_client_lives"], 45000)
         self.assertEqual(data["totals_check"]["sum_client_lives"], data["totals_check"]["summary_total_lives"])
+        self.assertEqual(data["active_scenario"]["total_lives"], 45000)
         self.assertEqual(data["active_scenario"]["ecards_by_2027_03_31"], 44820.0)
         self.assertEqual(data["active_scenario"]["lives_without_ecard_by_2027_03_31"], 180.0)
+        residual = {row["client"]: row["remaining"] for row in data["active_scenario"]["residual_clients"]}
+        self.assertEqual(set(residual), {"Client B", "Client C"})
+        self.assertAlmostEqual(sum(residual.values()), 180.0, places=6)
         self.assertEqual(len(data["daily"]), 46)
         peak = max(row["backlog_end"] for row in data["daily"])
         self.assertAlmostEqual(peak, data["active_scenario"]["peak_backlog"], places=6)

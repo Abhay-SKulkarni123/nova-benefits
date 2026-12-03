@@ -9,7 +9,7 @@
 
 ## Validated model and evidence
 
-- The current Python engine suite passes 13/13 tests; the optional Pipeline Ageing Tracker suite passes 6/6 tests.
+- The current Python engine suite passes 13/13 tests; the optional Pipeline Ageing Tracker Python suite passes 6/6 tests and its date-selector UI suite passes 9/9 tests.
 - The regenerated workbook was recalculated and saved in Microsoft Excel 16.0. Current evidence records 782 daily engine-to-workbook comparisons with 0 mismatches, 26/26 workbook integrity checks and overall status PASS.
 - The recommended scenario is documented in `decisions/2-decision-log.md` and supported by `capacity-model/validation/`.
 - The recommended scenario forecasts 44,820 e-cards by 31 March, leaving 180 expected lives without e-cards; contractor cost is ₹259,200.

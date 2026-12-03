@@ -122,9 +122,10 @@ Current engine and tracker tests:
 ```bash
 python -m unittest model.test_model_engine -v
 python pipeline-ageing-tracker/test_tracker.py -v
+node pipeline-ageing-tracker/test_tracker_ui.js
 ```
 
-The current Python engine suite passes **13/13 tests**. The Pipeline Ageing Tracker suite passes **6/6 tests**. The regenerated workbook was recalculated and saved in **Microsoft Excel 16.0**: **26/26 workbook checks** pass, **782 daily engine-to-workbook field comparisons** show **0 mismatches**, and the Checks tab reports overall **PASS**.
+The current Python engine suite passes **13/13 tests**. The Pipeline Ageing Tracker Python suite passes **6/6 tests**, and its date-selector UI suite passes **9/9 tests**. The regenerated workbook was recalculated and saved in **Microsoft Excel 16.0**: **26/26 workbook checks** pass, **782 daily engine-to-workbook field comparisons** show **0 mismatches**, and the Checks tab reports overall **PASS**.
 
 The employee verification prototype was previously manually tested for employee-only exports, employee-plus-dependent exports, multiple dependents, missing required information, and invalidation of confirmation after edits.
 

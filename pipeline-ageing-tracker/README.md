@@ -34,10 +34,10 @@ Thresholds are **configurable management recommendations**, not assignment facts
 |---|---|---|---|
 | Records received | Total covered lives in the 25-client schedule | Engine `total_lives` / client schedule | Control total 45,000; Green when reconciled, Red if not. |
 | Open processing backlog | Records awaiting initial validation at selected review date | Daily engine `backlog` | Green < 25% of peak; Amber 25–50%; Red > 50%. Red: prioritise FIFO and prepare extra capacity. |
-| Awaiting HR correction | Caught/rejected records in HR correction queue | Daily engine `awaiting_hr` | Amber when queue > 0; Red when ageing exceeds the 3-calendar-day return timer. Escalate to HR owner. |
-| Awaiting insurer action | Records awaiting endorsement or rejection | Daily engine `awaiting_insurer` | Amber when queue > 0; Red when ageing exceeds the 4-calendar-day endorsement timer plus 1-day e-card timer. Escalate to insurer contact. |
-| Projected without e-card | Expected lives without an e-card by 31 March | Engine `remaining_by_cutoff` | Green = 0; Amber = small residual; Red > 0 with limited recovery time. Red: targeted QA and escalation. |
-| Oldest cohort age | Calendar days since the latest client data arrival at the review date | Client schedule and review date | Amber when a late cohort has less than 12 calendar days to cutoff; Red if template prevention is not in place. |
+| Awaiting HR correction | Caught/rejected records in HR correction queue at the selected review date | Daily engine `awaiting_hr` | Amber when queue > 0; escalate same-day HR returns. No stage-age red is inferred from aggregate data because the model has no stage-age distribution. |
+| Awaiting insurer action | Records awaiting endorsement or rejection at the selected review date | Daily engine `awaiting_insurer` | Amber when queue > 0; escalate due insurer exceptions. No stage-age red is inferred from aggregate data because the model has no stage-age distribution. |
+| Projected without e-card | Scenario projection of expected lives without an e-card by 31 March; not the selected-date cumulative e-card total | Engine `remaining_by_cutoff`; the selected-date cumulative is shown in the KPI note | Green = 0; Red > 0. Red: targeted QA and escalation. |
+| Oldest cohort age | Calendar days since the earliest client data arrival at the review date | Client schedule and review date | Green when no cohort has arrived; Amber after arrival; Red when a non-template cohort reaches 14+ calendar days since arrival. The cohort note also shows calendar days to cutoff. |
 | Capacity today | Current total modelled processing capacity on the selected date | Daily engine `capacity` | Green on operating days; Amber on Sunday (zero operational capacity). |
 | Required daily rate | `(backlog + awaiting HR) / operating days from review date to last safe upload` | Model queues and `last_safe_upload` | Green if <= capacity; Red if > capacity. Red: hiring only if contractor lead time still lands before the peak; otherwise weekend/extended shifts. |
 
@@ -62,9 +62,11 @@ Open `index.html` after generating the data. The page includes:
 - KPI cards.
 - Pipeline stage summary.
 - Capacity trigger and action queue.
-- Date-selectable backlog and stage trend.
+- Date selector that recalculates every date-dependent section: KPIs, stage summary, capacity trigger, actions, trend, cohort ageing and status.
 - Cohort ageing view.
 - Responsive mobile-friendly layout.
+
+The suggested review date is **18 March 2027**. Selecting another model date recalculates the dashboard for that snapshot; the button restores the suggested date. Invalid or unavailable dates fall back to the suggested review date.
 
 ## Run
 
@@ -81,9 +83,12 @@ The page loads `tracker-data.json` from the same folder. Use a local server; ope
 
 ```bash
 python pipeline-ageing-tracker/test_tracker.py -v
+node pipeline-ageing-tracker/test_tracker_ui.js
 ```
 
-The tests cover calendar-day ageing, Sunday exclusion, required-rate calculations, zero/empty boundaries, green/amber/red thresholds, contractor lead-time triggers, stage snapshots and ageing buckets.
+The Python tests cover calendar-day ageing, Sunday exclusion, required-rate calculations, zero/empty boundaries, green/amber/red thresholds, contractor lead-time triggers, stage snapshots, ageing buckets and model-total reconciliation.
+
+The Node UI test harness loads the inline tracker script against the generated JSON and verifies that earlier/later date selection recalculates every date-dependent section, the suggested-date button restores the default dashboard, invalid dates fall back safely, Sunday capacity is zero, required rate handles zero operating days, daily e-card throughput is separate from the cumulative total, future cohorts never show negative ageing, and insurer/e-card queues are excluded from the processable capacity calculation.
 
 ## Assumptions and limitations
 

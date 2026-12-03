@@ -30,7 +30,7 @@
   </div>
   <div class="card" style="margin-top:12px">
     <h2 class="section-title">Daily backlog and stage trend</h2>
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><label><b>View date:</b></label><select id="dateSelect"></select><button id="todayBtn">Use suggested review date</button></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><label><b>View date:</b></label><select id="dateSelect" aria-label="Review date"></select><button id="todayBtn">Use suggested review date</button><span class="pill" id="selectedDatePill"></span></div>
     <div id="trend"></div>
   </div>
   <div class="card" style="margin-top:12px">
@@ -41,76 +41,131 @@
 </div>
 <script>
 const DATA_PATH = "tracker-data.json";
-const HR_TIMER = 3, INSURER_TIMER = 4, ECARD_TIMER = 1;
+const DEFAULT_REVIEW_DATE = "2027-03-18";
+const HR_TIMER = 3, INSURER_TIMER = 4, ECARD_TIMER = 1, MAX_CONTRACTORS = 10;
+let TRACKER_DATA = null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function num(v,d=0){return Number(v||0).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});}
-function daysBetween(a,b){return Math.max(0,Math.round((new Date(b)-new Date(a))/86400000));}
+function parseDate(value){return new Date(String(value)+"T00:00:00Z");}
+function isoDate(value){return value.toISOString().slice(0,10);}
+function daysBetween(a,b){return Math.max(0,Math.round((parseDate(b)-parseDate(a))/86400000));}
 function pct(a,b){return b?Math.min(100,Math.max(0,(a/b)*100)):0;}
-function isOperating(date){return new Date(date+"T00:00:00").getDay()!==0;}
-function operatingDaysInclusive(start,end){let n=0,d=new Date(start+"T00:00:00"),e=new Date(end+"T00:00:00");while(d<=e){if(d.getDay()!==0)n++;d.setDate(d.getDate()+1);}return n;}
+function isOperating(date){return parseDate(date).getUTCDay()!==0;}
+function operatingDaysInclusive(start,end){if(!start||!end)return 0;let n=0,d=parseDate(start),e=parseDate(end);while(d<=e){if(d.getUTCDay()!==0)n++;d.setUTCDate(d.getUTCDate()+1);}return n;}
+function nextProductiveDate(start,delay){const d=parseDate(start);d.setUTCDate(d.getUTCDate()+delay);if(d.getUTCDay()===0)d.setUTCDate(d.getUTCDate()+1);return isoDate(d);}
 function statusFor(value,amber,red){return value>=red?"red":value>=amber?"amber":"green";}
+function formatRate(value){return Number.isFinite(value)?num(value,1):"∞";}
 function makeKPI(label,value,note,cls){const safe=cls||"green";return `<div class="card"><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${esc(value)}</div><div class="kpi-note">${esc(note)}</div><span class="pill ${safe}">${safe.toUpperCase()}</span></div>`;}
 function renderTrend(day,peak){
   const max=Math.max(1,peak,day.backlog_end||0);
-  const rows=[["Processing backlog",day.backlog_end,"Amber above 1 peak-share; Red above 2 peak-share."],["HR correction hold",day.pending_corrections,`Standard return timer ${HR_TIMER} calendar days; escalate overdue items.`],["Insurer hold",day.pending_insurer,`Upload to endorsement ${INSURER_TIMER} calendar days; then e-card ${ECARD_TIMER} day.`],["Awaiting e-card",day.ecards,`Expected ${ECARD_TIMER} calendar day after endorsement.`]];
+  const rows=[
+    ["Processing backlog (current queue)",day.backlog_end,"Current queue at the selected review date."],
+    ["HR correction hold (current queue)",day.pending_corrections,`Standard return timer ${HR_TIMER} calendar days; escalate overdue items.`],
+    ["Insurer hold (current queue)",day.pending_insurer,`Upload to endorsement ${INSURER_TIMER} calendar days; then e-card ${ECARD_TIMER} day.`],
+    ["Endorsements received today (daily throughput)",day.endorsements,"Daily endorsements; the e-card is expected the next calendar day."],
+    ["E-cards issued today (daily throughput)",day.ecards,`Daily output, not the cumulative e-card total.`]
+  ];
   return rows.map(([label,val,note])=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${esc(label)}</b><span>${num(val,1)}</span></div><div class="bar"><i style="width:${pct(val,max)}%"></i></div><div class="legend">${esc(note)}</div></div>`).join("");
 }
-fetch(DATA_PATH).then(r=>r.json()).then(data=>{
-  const s=data.active_scenario, days=data.daily, peak=s.peak_backlog;
-  const review = days.find(d=>d.date==="2027-03-18") || days[days.length-1];
-  const backlogStatus=statusFor(review.backlog_end,peak*0.25,peak*0.50);
-  const remaining=s.lives_without_ecard_by_2027_03_31;
-  const processable=review.backlog_end+review.pending_corrections;
-  const remainingOperating=operatingDaysInclusive(review.date,s.last_safe_upload);
-  const requiredRate=remainingOperating>0?processable/remainingOperating:(processable>0?Infinity:0);
-  const capacity=review.total_capacity;
-  const capacityStatus=requiredRate>capacity?"red":"green";
-  const deadlineStatus=remaining>0?"red":"green";
-  document.getElementById('statusPill').className='pill '+(deadlineStatus==="red"?"red":capacityStatus);
-  document.getElementById('statusPill').textContent='Review '+review.date+' · '+(deadlineStatus==="red"?'DEADLINE RISK':capacityStatus.toUpperCase());
+function residualClientText(active){
+  const rows=Array.isArray(active.residual_clients)?active.residual_clients:[];
+  const material=rows.filter(r=>Number(r.remaining||0)>0.5);
+  return material.length?material.map(r=>`${r.client} (${num(r.remaining,1)})`).join(', '):"no material residual client concentration";
+}
+function populateDateSelector(days){
+  const sel=document.getElementById('dateSelect');
+  sel.innerHTML='';
+  days.forEach(d=>{const o=document.createElement('option');o.value=d.date;o.textContent=d.date+(d.is_workday?'':' · Sunday');sel.appendChild(o);});
+  sel.addEventListener('change',()=>renderDashboard(sel.value));
+  document.getElementById('todayBtn').addEventListener('click',()=>renderDashboard(DEFAULT_REVIEW_DATE));
+}
+function renderDashboard(selectedDate){
+  const data=TRACKER_DATA;
+  if(!data||!Array.isArray(data.daily)||!data.daily.length)return;
+  const s=data.active_scenario||{}, days=data.daily;
+  const fallback=days.find(d=>d.date===DEFAULT_REVIEW_DATE)||days[0];
+  const day=days.find(d=>d.date===String(selectedDate||""))||fallback;
+  if(!day)return;
+  const sel=document.getElementById('dateSelect');
+  if(sel&&sel.value!==day.date)sel.value=day.date;
+  const selectedPill=document.getElementById('selectedDatePill');
+  if(selectedPill){selectedPill.textContent=day.date;selectedPill.className='pill '+(day.is_workday?'green':'amber');}
+  const peak=Number(s.peak_backlog||0);
+  const totalLives=Number(s.total_lives||data.totals_check?.sum_client_lives||45000);
+  const projectedRemaining=Number(s.lives_without_ecard_by_2027_03_31||0);
+  const cutoff=String(s.ecard_cutoff||"2027-03-31");
+  const lastSafe=String(s.last_safe_upload||"");
+  const backlogStatus=statusFor(day.backlog_end,Math.max(1,peak*0.25),Math.max(1,peak*0.50));
+  const processable=Number(day.backlog_end||0)+Number(day.pending_corrections||0);
+  const remainingOperating=operatingDaysInclusive(day.date,lastSafe);
+  const requiredRate=processable<=0?0:(remainingOperating>0?processable/remainingOperating:Infinity);
+  const capacity=Number(day.total_capacity||0);
+  const capacityGap=Number.isFinite(requiredRate)?Math.max(0,requiredRate-capacity):Infinity;
+  const capacityStatus=capacityGap>0?"red":"green";
+  const deadlineStatus=projectedRemaining>0?"red":"green";
+  const statusClass=!day.is_workday?"amber":(capacityStatus==="red"||deadlineStatus==="red"?"red":"green");
+  const statusWord=!day.is_workday?"SUNDAY · NO PROCESSING":capacityStatus==="red"?"CAPACITY GAP":"CAPACITY OK";
+  const statusPill=document.getElementById('statusPill');
+  statusPill.className='pill '+statusClass;
+  statusPill.textContent=`Review ${day.date} · ${statusWord} · ${projectedRemaining>0?`PROJECTED SHORTFALL ${num(projectedRemaining,0)}`:"DEADLINE OK"}`;
+  const oldestAge=Math.max(0,...data.cohorts.map(c=>daysBetween(c.data_expected,day.date)));
+  const rateNote=remainingOperating>0?`${num(processable,1)} processable / ${remainingOperating} operating days`:`${num(processable,1)} processable / 0 operating days`;
   const kpis=[
-    makeKPI('Records received',num(45000),'25 clients · schedule control total','green'),
-    makeKPI('Open processing backlog',num(review.backlog_end,1),'At '+review.date,backlogStatus),
-    makeKPI('Awaiting HR correction',num(review.pending_corrections,1),'Calendar-day return timer',review.pending_corrections>0?'amber':'green'),
-    makeKPI('Awaiting insurer action',num(review.pending_insurer,1),'Endorsement + e-card timers',review.pending_insurer>0?'amber':'green'),
-    makeKPI('Projected without e-card',num(remaining,0),'By 31 Mar · expected value',deadlineStatus),
-    makeKPI('Oldest cohort age',num(Math.max(...data.cohorts.map(c=>daysBetween(c.data_expected,review.date))),0)+' days','Days since latest data arrival','amber'),
-    makeKPI('Capacity today',num(capacity,0),review.is_workday?'Operating day':'Sunday · zero capacity',review.is_workday?'green':'amber'),
-    makeKPI('Required daily rate',num(requiredRate,1),`${num(processable,1)} processable / ${remainingOperating} operating days`,capacityStatus),
+    makeKPI('Records received',num(totalLives),`${data.cohorts.length} clients · schedule control total`,'green'),
+    makeKPI('Open processing backlog',num(day.backlog_end,1),`Current queue at ${day.date}`,backlogStatus),
+    makeKPI('Awaiting HR correction',num(day.pending_corrections,1),`Current queue at ${day.date}`,day.pending_corrections>0?'amber':'green'),
+    makeKPI('Awaiting insurer action',num(day.pending_insurer,1),`Current queue at ${day.date}`,day.pending_insurer>0?'amber':'green'),
+    makeKPI('Projected without e-card',num(projectedRemaining,0),`Scenario projection by ${cutoff} · selected-date cumulative e-cards ${num(day.ecards_cumulative,1)}`,deadlineStatus),
+    makeKPI('Oldest cohort age',num(oldestAge,0)+' days','Days since earliest data arrival at selected date',oldestAge>0?'amber':'green'),
+    makeKPI('Capacity today',num(capacity,0),day.is_workday?'Selected-date operating capacity':'Sunday · zero capacity',day.is_workday?'green':'amber'),
+    makeKPI('Required daily rate',formatRate(requiredRate),rateNote,capacityStatus)
   ];
   document.getElementById('kpis').innerHTML=kpis.join('');
   const stages=[
-    ['Awaiting initial validation',review.backlog_end,'No fixed timer; FIFO until amber/red backlog share'],
-    ['Nova validation in progress',review.processed,'Same-day upload where clean'],
-    ['Returned to HR after Nova catch',review.pending_corrections,`Standard ${HR_TIMER}-calendar-day return; flag overdue`],
-    ['Insurer endorsement / rejection hold',review.pending_insurer,`Standard ${INSURER_TIMER}-calendar-day endorsement`],
-    ['Awaiting e-card generation',review.ecards,`Standard ${ECARD_TIMER}-calendar-day e-card`],
-    ['E-card issued',review.ecards_cumulative,'Cumulative expected e-cards'],
+    ['Awaiting initial validation (current queue)',day.backlog_end,'No fixed timer; FIFO until amber/red backlog share'],
+    ['Validation / processing throughput (daily)',day.processed,'Daily throughput; clean records move to upload the same day'],
+    ['HR correction hold (current queue)',day.pending_corrections,`Standard ${HR_TIMER}-calendar-day return; flag overdue`],
+    ['Insurer endorsement hold (current queue)',day.pending_insurer,`Standard ${INSURER_TIMER}-calendar-day endorsement`],
+    ['Awaiting e-card generation (endorsed today, due next day)',day.endorsements,`Endorsed today; e-card expected ${ECARD_TIMER} calendar day later`],
+    ['E-cards issued today (daily throughput)',day.ecards,'Daily output; not a cumulative balance'],
+    ['Cumulative e-cards issued (cumulative)',day.ecards_cumulative,'Cumulative expected e-cards through selected date']
   ];
   document.getElementById('stages').innerHTML=stages.map(([n,v,a])=>`<tr><td>${esc(n)}</td><td class="num">${num(v,1)}</td><td>${esc(a)}</td></tr>`).join('');
-  const firstProductive=s.contractor_first_productive, peakDate=s.peak_backlog_date;
-  const hireUseful=firstProductive<=peakDate;
-  document.getElementById('trigger').innerHTML=`<p class="sub">Processable load at ${review.date}: <b>${num(processable,1)}</b> records (backlog + HR returns) over <b>${remainingOperating}</b> operating days to last safe upload (${s.last_safe_upload}). Required rate: <b>${num(requiredRate,1)}/day</b> vs capacity <b>${num(capacity,0)}/day</b>.</p><p><span class="pill ${capacityStatus}">${capacityStatus==='red'?'RED — capacity gap':'GREEN — processing capacity sufficient'}</span></p><p><span class="pill ${deadlineStatus}">${deadlineStatus==='red'?'RED — deadline risk remains':'GREEN — deadline likely met'}</span></p><p class="legend">Hiring rule: add contractors only when required rate exceeds capacity and a decision now makes them productive by the peak (${esc(peakDate)}); current lead time would deliver ${esc(firstProductive)} — ${hireUseful?'before':'after'} the peak. The residual ${num(remaining,1)} lives need targeted QA and HR/insurer expediting, not more general processing. Thresholds are configurable management recommendations, not assignment facts.</p>`;
-  const actions=deadlineStatus==="red"?[
-    `9:00 — Review ${review.date}: backlog ${num(review.backlog_end,1)}, HR ${num(review.pending_corrections,1)}, insurer ${num(review.pending_insurer,1)}; focus on Client B and C.`,
-    'Morning — assign FIFO work; issue same-day HR correction requests for overdue cases and retain a named quality lead for B/C.',
-    'Midday — escalate insurer exceptions and e-card generation; confirm no clean upload is stuck beyond its timer.',
-    'End of day — reconcile processed, uploaded, endorsed and e-carded records; recheck remaining lives and tomorrow’s capacity.'
-  ]:[
-    `9:00 — Review backlog ${num(review.backlog_end,1)}, HR ${num(review.pending_corrections,1)} and insurer ${num(review.pending_insurer,1)}.`,
-    'Morning — assign FIFO work; prioritise any amber/red ageing cohort.',
-    'Midday — review insurer exceptions and e-card timing.',
-    'End of day — reconcile stage movements and confirm tomorrow’s capacity.'
+  const firstProductive=nextProductiveDate(day.date,5);
+  const peakDate=String(s.peak_backlog_date||"");
+  const remainingSlots=Math.max(0,MAX_CONTRACTORS-Number(s.contractors||0));
+  const hireUseful=remainingSlots>0&&peakDate&&firstProductive<=peakDate;
+  const gapText=Number.isFinite(capacityGap)?num(capacityGap,1):"∞";
+  const trigger=document.getElementById('trigger');
+  trigger.innerHTML=`<p class="sub">Selected date ${day.date}: <b>${num(processable,1)}</b> processable records (processing backlog + HR correction queue) over <b>${remainingOperating}</b> operating days to last safe upload (${esc(lastSafe)}). Required rate: <b>${formatRate(requiredRate)}/day</b> vs selected-date capacity <b>${num(capacity,0)}/day</b>; gap <b>${gapText}/day</b>.</p><p><span class="pill ${capacityStatus}">${capacityStatus==='red'?'RED — selected-date capacity gap':'GREEN — selected-date capacity sufficient'}</span> <span class="pill ${deadlineStatus}">${deadlineStatus==='red'?'RED — projected deadline shortfall remains':'GREEN — projected deadline likely met'}</span></p><p class="legend">Hiring rule: add contractors only when required rate exceeds capacity and a decision now makes them productive before the peak (${esc(peakDate)}). With ${remainingSlots} contractor slot(s) left in the modelled range, a decision on ${day.date} would deliver ${esc(firstProductive)}, ${hireUseful?'before':'after'} the peak. ${capacityGap>0?(hireUseful?'Recommend additional hiring now.':'Recommend contingency shifts, targeted QA and escalation because contractor lead time misses the peak.'):'Use normal FIFO processing; if residual e-cards remain at risk, target the error tail, HR returns and insurer exceptions rather than general hiring.'}</p><p class="legend">${day.is_workday?'Selected date is an operating day.':'Sunday has zero operational processing capacity; fixed insurer and e-card timers still run in calendar days.'} Insurer and e-card queues are excluded from the processable capacity calculation. Thresholds are configurable management recommendations, not assignment facts.</p>`;
+  const actions=[
+    `9:00 — Review ${day.date}: selected-date backlog ${num(day.backlog_end,1)}, HR ${num(day.pending_corrections,1)}, insurer ${num(day.pending_insurer,1)}, endorsements received ${num(day.endorsements,1)} and e-cards issued ${num(day.ecards,1)}.`
   ];
+  if(!day.is_workday){
+    actions.push('Sunday — no operational processing capacity. Do not schedule processing work; use the day only for escalation and preparation.');
+  }else if(capacityGap>0){
+    actions.push(hireUseful?`Morning — required rate exceeds capacity; initiate additional contractor hiring now so delivery lands by ${firstProductive}, before the ${peakDate} peak.`:`Morning — required rate exceeds capacity, but a contractor decision today would deliver ${firstProductive}, after the ${peakDate} peak; use weekend/extended shifts, targeted QA and escalation instead.`);
+  }else{
+    actions.push('Morning — required rate is within capacity; maintain normal FIFO processing and protect clean same-day uploads.');
+  }
+  actions.push('Midday — escalate insurer exceptions and due e-card generation; confirm no clean upload or timer-driven item is stuck.');
+  actions.push(projectedRemaining>0?`Residual — ${num(projectedRemaining,1)} projected lives remain without e-cards by ${cutoff}; target QA and HR/insurer follow-up for ${residualClientText(s)} rather than automatically adding general processing capacity.`:`Deadline — no projected residual e-cards remain by ${cutoff}; keep normal controls.`);
+  actions.push('End of day — reconcile processed, uploaded, endorsed and e-carded records against the selected-date snapshot and recheck tomorrow’s capacity.');
   document.getElementById('actions').innerHTML=actions.map(x=>`<li>${esc(x)}</li>`).join('');
-  const sel=document.getElementById('dateSelect');
-  days.forEach(d=>{const o=document.createElement('option');o.value=d.date;o.textContent=d.date+(d.is_workday?'':' · Sunday');sel.appendChild(o);});
-  sel.value=review.date;
-  function draw(date){const d=days.find(x=>x.date===date)||review;document.getElementById('trend').innerHTML=renderTrend(d,peak);}
-  sel.addEventListener('change',()=>draw(sel.value));
-  document.getElementById('todayBtn').addEventListener('click',()=>{sel.value=review.date;draw(review.date);});
-  draw(review.date);
-  document.getElementById('cohorts').innerHTML=data.cohorts.map(c=>{const age=daysBetween(c.data_expected,review.date);const toCutoff=daysBetween(c.data_expected,s.ecard_cutoff);const flag=toCutoff<=12&&!c.template_used?'red':toCutoff<=12?'amber':'green';return `<tr><td>${esc(c.client)}</td><td class="num">${num(c.lives)}</td><td>${esc(c.data_expected)}</td><td>${c.template_used?'Yes ('+esc(c.template_send)+')':'No'}</td><td><span class="pill ${flag}">${flag.toUpperCase()}</span> ${age} days since arrival; ${toCutoff} to cutoff</td></tr>`;}).join('');
+  document.getElementById('trend').innerHTML=renderTrend(day,peak);
+  document.getElementById('cohorts').innerHTML=data.cohorts.map(c=>{
+    const future=String(c.data_expected)>day.date;
+    const age=daysBetween(c.data_expected,day.date);
+    const daysToCutoff=daysBetween(day.date,cutoff);
+    const flag=future?'green':(!c.template_used&&age>=14?'red':age>0?'amber':'green');
+    const note=future?`Not yet arrived; due in ${daysBetween(day.date,c.data_expected)} days`:`${age} days since arrival; ${daysToCutoff} days to cutoff`;
+    return `<tr><td>${esc(c.client)}</td><td class="num">${num(c.lives)}</td><td>${esc(c.data_expected)}</td><td>${c.template_used?'Yes ('+esc(c.template_send)+')':'No'}</td><td><span class="pill ${flag}">${flag.toUpperCase()}</span> ${esc(note)}</td></tr>`;
+  }).join('');
+}
+fetch(DATA_PATH).then(r=>r.json()).then(data=>{
+  TRACKER_DATA=data;
+  populateDateSelector(data.daily);
+  renderDashboard(DEFAULT_REVIEW_DATE);
 }).catch(e=>{document.getElementById('statusPill').className='pill red';document.getElementById('statusPill').textContent='Data load error — run the generator';console.error(e);});
 </script>
 </body>
