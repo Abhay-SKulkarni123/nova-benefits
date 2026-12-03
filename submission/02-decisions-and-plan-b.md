@@ -10,7 +10,7 @@ The objective is to maximize the number of active e-cards by 31 March 2027, so c
 
 | Contractors | E-cards by 31 Mar | Expected lives without e-card | Cost through 31 Mar |
 |---:|---:|---:|---:|
-| 6 | 44,778.81 | 221.19 | ₹194,400 |
+| 6 | 44,777.86 | 222.14 | ₹194,400 |
 | 7 | 44,816.30 | 183.70 | ₹226,800 |
 | **8** | **44,820.00** | **180.00** | **₹259,200** |
 | 9 | 44,820.00 | 180.00 | ₹291,600 |

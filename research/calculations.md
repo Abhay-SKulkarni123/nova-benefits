@@ -42,7 +42,7 @@ The recommended scenario does **not** meet the 45,000-life deadline by itself. T
 
 | Contractors | E-cards by 31 March | Lives without e-card | Contractor cost |
 |---:|---:|---:|---:|
-| 6 | 44,778.81 | 221.19 | ₹194,400 |
+| 6 | 44,777.86 | 222.14 | ₹194,400 |
 | 7 | 44,816.30 | 183.70 | ₹226,800 |
 | 8 | 44,820.00 | 180.00 | ₹259,200 |
 | 9 | 44,820.00 | 180.00 | ₹291,600 |

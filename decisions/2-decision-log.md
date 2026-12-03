@@ -37,7 +37,7 @@
 
 | Scenario | E-cards by 31 Mar | Lives without | Contractor cost |
 |---|---:|---:|---:|
-| 6 contractors | 44,778.81 | 221.19 | ₹194,400 |
+| 6 contractors | 44,777.86 | 222.14 | ₹194,400 |
 | 7 contractors | 44,816.30 | 183.70 | ₹226,800 |
 | 8 contractors | 44,820.00 | 180.00 | ₹259,200 |
 | 9 contractors | 44,820.00 | 180.00 | ₹291,600 |
