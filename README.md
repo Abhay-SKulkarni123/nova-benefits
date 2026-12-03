@@ -145,12 +145,6 @@ The [Pipeline Ageing Tracker](pipeline-ageing-tracker/index.html) is an optional
 
 It recalculates KPIs, stage summary, capacity trigger, actions, trend, cohort ageing and status for the selected review date. The suggested review date is 18 March 2027; invalid dates fall back safely. Full metric definitions, thresholds, owner and review cadence are in [pipeline-ageing-tracker/README.md](pipeline-ageing-tracker/README.md).
 
-## AI collaboration and external checks
-
-The repository records this ChatGPT reference from earlier collaboration work: [AI collaboration reference](https://chatgpt.com/c/6b0ffe25-c584-83e8-9715-2b2bb50a5fe8). Public shareability has **not** been verified, and no replacement URL has been invented.
-
-The [Part C reflection](submission/02-decisions-and-plan-b.md#where-did-you-disagree-with-ai-and-why) currently explains why maximum staffing did not mean maximum modelled outcome. It is labelled **Illustrative — candidate to confirm** until the candidate verifies that the AI actually made the recommendation. Supporting rationale and the existing AI reference are in [research/ai-collaboration-log.md](research/ai-collaboration-log.md); this is not an exported or complete chat transcript.
-
 Before submitting, the candidate must:
 
 - [ ] Confirm the AI chat link opens for the intended recipient and replace it with a genuine shareable link if needed.
