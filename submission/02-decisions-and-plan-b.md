@@ -38,7 +38,7 @@ The scenario search evaluated all 15,504 combinations of five clients among the 
 
 **Recommendation: request automation on 15 February 2027.** The build starts on 1 March, the tenth working day is 11 March, and automation is available on 12 March under approved convention U7.
 
-With eight contractors and the selected templates, automation increases the 31 March forecast from **44,486.87 to 44,820.00 e-cards**, an incremental **333.13 expected e-cards**. It reduces peak backlog from **10,640.90 to 5,708.40 records** and advances the last upload from 1 April to 30 March. This is meaningful operational value, but it does not eliminate the remaining 180-life risk. The assignment does not specify automation development cost, so approval should be conditional on the product team confirming delivery capacity, implementation effort and cost.
+With eight contractors and the selected templates, automation increases the 31 March forecast from **44,485.92 to 44,820.00 e-cards**, an incremental **334.08 expected e-cards**. It reduces peak backlog from **10,660.70 to 5,708.40 records** and advances the last upload from 1 April to 30 March. This is meaningful operational value, but it does not eliminate the remaining 180-life risk. The assignment does not specify automation development cost, so approval should be conditional on the product team confirming delivery capacity, implementation effort and cost.
 
 ## Plan B — prevent the 180-life shortfall
 
@@ -61,7 +61,7 @@ The second-pass review is a proposed operational control, not a quantified model
 
 ## Budget and rationale
 
-The eight-contractor plan costs **₹259,200**: 8 people × 18 paid working days × ₹1,800, from 11 March through 31 March inclusive, excluding Sundays. It is the lowest contractor count that achieves the maximum modelled 31 March e-card result. The eighth contractor's incremental coverage benefit is small, so leadership should view it as a limited capacity buffer, not as a standalone solution to the final 180 lives. Automation contributes a further 333.13 expected e-cards and materially reduces peak backlog relative to the same staffing/template plan without automation. No automation build cost is supplied; confirm it before final approval.
+The eight-contractor plan costs **₹259,200**: 8 people × 18 paid working days × ₹1,800, from 11 March through 31 March inclusive, excluding Sundays. It is the lowest contractor count that achieves the maximum modelled 31 March e-card result. The eighth contractor's incremental coverage benefit is small, so leadership should view it as a limited capacity buffer, not as a standalone solution to the final 180 lives. Automation contributes a further 334.08 expected e-cards and materially reduces peak backlog relative to the same staffing/template plan without automation. No automation build cost is supplied; confirm it before final approval.
 
 ## Why not hire all ten contractors?
 

@@ -609,7 +609,8 @@ def build_daily_model(wb, IN):
         ws.cell(row=r, column=40, value=f'=${DM["good_uploads"]}{r}+${DM["bad_uploads"]}{r}')
         ws.cell(row=r, column=41, value=f'=IF($D{r}>4,${DM["good_uploads"]}{r-4},0)')
         ws.cell(row=r, column=42, value=f'=IF($D{r}>4,${DM["bad_uploads"]}{r-4},0)')
-        ws.cell(row=r, column=43, value=f'=IF($D{r}>5,${DM["good_uploads"]}{r-5},0)')
+        ecard_good_ref = f'${DM["good_uploads"]}{r-5}' if di > 5 else "0"
+        ws.cell(row=r, column=43, value=f'=IF($D{r}>5,{ecard_good_ref},0)')
         ws.cell(
             row=r, column=44,
             value=f'=${DM["ecards"]}{r}' if di == 1 else f'=${DM["cum_ecards"]}{r-1}+${DM["ecards"]}{r}',
@@ -952,7 +953,7 @@ def build_checks(wb, IN, DM, day_cols, ledger_total_col, ledger_first, ledger_la
         ("Endorsements = good upload 4 days earlier", f"=ABS(SUM('Daily Model'!${DM['endorsements']}$5:${DM['endorsements']}$50)-SUM('Daily Model'!${DM['good_uploads']}$5:${DM['good_uploads']}$46))", "0", "eq", "#,##0.0", "Calendar-day endorsement timing."),
         ("Original arrivals = total lives", f"=ABS(SUM('Daily Model'!${DM['new_original']}$5:${DM['new_original']}$50)-Inputs!$C${IN['total_lives']})", "0", "eq", "#,##0.0", "All demand arrives."),
         ("Opening backlog starts at zero", f"='Daily Model'!${DM['opening_queue']}$5", "0", "eq", "#,##0.0", "Model starts empty."),
-        ("Queue balance", f"=MAX(ABS('Daily Model'!${DM['closing_queue']}$5:${DM['closing_queue']}$50-('Daily Model'!${DM['opening_queue']}$5:${DM['opening_queue']}$50+'Daily Model'!${DM['total_ready']}$5:${DM['total_ready']}$50-'Daily Model'!${DM['processed']}$5:${DM['processed']}$50))", "0", "eq", "#,##0.0", "Opening + arrivals - processed = closing."),
+        ("Queue balance", f"=MAX(INDEX(ABS('Daily Model'!${DM['closing_queue']}$5:${DM['closing_queue']}$50-('Daily Model'!${DM['opening_queue']}$5:${DM['opening_queue']}$50+'Daily Model'!${DM['total_ready']}$5:${DM['total_ready']}$50-'Daily Model'!${DM['processed']}$5:${DM['processed']}$50)),0,1))", "0", "eq", "#,##0.0", "Opening + arrivals - processed = closing."),
         ("Template selections <= limit", "=COUNTIF('Client Schedule'!$E$5:$E$29,\"Yes\")", f"=Inputs!$C${IN['template_limit']}", "le", "#,##0", "KAM bandwidth."),
         ("Template lead time respected", "=COUNTIFS('Client Schedule'!$E$5:$E$29,\"Yes\",'Client Schedule'!$I$5:$I$29,FALSE)", "0", "eq", "#,##0", "Template only when sent on time."),
         ("Template eligible <= limit", "=COUNTIF('Client Schedule'!$J$5:$J$29,TRUE)", f"=Inputs!$C${IN['template_limit']}", "le", "#,##0", "Only eligible clients receive 6%."),
@@ -1018,6 +1019,7 @@ def scenario_log_rows():
         ("HR-template-only", Params(scenario_name="HR-template-only", template_clients=templates, template_send_dates=sends)),
         ("Automation-only", Params(scenario_name="Automation-only", automation_enabled=True, automation_request_date=date(2027, 2, 15))),
         ("Combined recommended", Params(scenario_name="Combined recommended", contractor_count=8, contractor_decision_date=date(2027, 3, 6), automation_enabled=True, automation_request_date=date(2027, 2, 15), template_clients=templates, template_send_dates=sends)),
+        ("Combined without automation", Params(scenario_name="Combined without automation", contractor_count=8, contractor_decision_date=date(2027, 3, 6), automation_enabled=False, automation_request_date=None, template_clients=templates, template_send_dates=sends)),
         ("Combined - decision 5 days later", Params(scenario_name="Combined - decision 5 days later", contractor_count=8, contractor_decision_date=date(2027, 3, 11), automation_enabled=True, automation_request_date=date(2027, 2, 15), template_clients=templates, template_send_dates=sends)),
         ("Combined - 27 Mar alternative", Params(scenario_name="Combined - 27 Mar alternative", contractor_count=8, contractor_decision_date=date(2027, 3, 6), automation_enabled=True, automation_request_date=date(2027, 2, 15), template_clients=templates, template_send_dates=sends, ecard_cutoff=date(2027, 4, 1))),
         ("Combined - 7 working-day template lead", Params(scenario_name="Combined - 7 working-day template lead", contractor_count=8, contractor_decision_date=date(2027, 3, 6), automation_enabled=True, automation_request_date=date(2027, 2, 15), template_clients=templates, template_send_dates=sends, template_lead_basis="Working")),

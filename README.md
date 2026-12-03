@@ -19,6 +19,7 @@ The following ChatGPT conversation contains the assignment planning, problem ana
 | `model/` | Python capacity model, scenario search, tests, and generated Excel workbook |
 | `research/` | Problem understanding, operating rules, assumptions, calculations, and client schedule |
 | `capacity-model/validation/` | Model validation outputs, scenario comparisons, reconciliation, and formula audit |
+| `pipeline-ageing-tracker/` | Optional Pipeline Ageing Tracker (bonus): generated model data, command-center UI, calculations and tests |
 | `decisions/` | Decision log and open questions |
 | `submission/` | CEO summary, decisions and Plan B, assumptions, prototype explanation, and submission notes |
 | `employee-verification/` | Employee verification prototype and usage notes |
@@ -71,6 +72,15 @@ The generated workbook is available at:
 
 `model/nova-renewal-capacity-model.xlsx`
 
+### Run the optional Pipeline Ageing Tracker
+
+```bash
+python pipeline-ageing-tracker/generate_tracker_data.py
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/pipeline-ageing-tracker/`. The tracker uses model-generated aggregates only and does not contain employee-level data. See `pipeline-ageing-tracker/README.md` for metrics, thresholds, triggers and limitations.
+
 ## Decisions and Plan B
 
 The recommended operating plan combines contractor capacity, early HR template adoption, and automation.
@@ -107,14 +117,16 @@ The prototype uses dummy data and is intended to demonstrate the proposed employ
 
 ## Validation and Testing
 
-The project includes automated and reconciliation evidence:
+Current engine and tracker tests:
 
-- Python unit tests: **13/13 passed**.
-- Workbook checks: **26/26 passed**.
-- Engine-to-workbook reconciliation: **782 daily field comparisons**, with zero differences above the configured tolerance.
-- Formula audit: no formula errors reported across the audited workbook sheets.
+```bash
+python -m unittest model.test_model_engine -v
+python pipeline-ageing-tracker/test_tracker.py -v
+```
 
-The employee verification prototype was also manually tested for employee-only exports, employee-plus-dependent exports, multiple dependents, missing required information, and invalidation of confirmation after edits.
+The current Python engine suite passes **13/13 tests**. The Pipeline Ageing Tracker suite passes **6/6 tests**. The regenerated workbook was recalculated and saved in **Microsoft Excel 16.0**: **26/26 workbook checks** pass, **782 daily engine-to-workbook field comparisons** show **0 mismatches**, and the Checks tab reports overall **PASS**.
+
+The employee verification prototype was previously manually tested for employee-only exports, employee-plus-dependent exports, multiple dependents, missing required information, and invalidation of confirmation after edits.
 
 ## Assumptions and Limitations
 
@@ -141,7 +153,7 @@ This repository contains the mandatory assignment work:
 4. Employee verification prototype and its explanation.
 5. Assumptions and AI chat reference.
 
-The command-center and pipeline-ageing tracker is an optional enhancement and is not included in this mandatory submission.
+It also includes the optional **Pipeline Ageing Tracker** bonus feature in `pipeline-ageing-tracker/`. This is clearly labelled as an additional command-center enhancement and does not replace any mandatory deliverable.
 
 ## Repository
 

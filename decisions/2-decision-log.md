@@ -23,7 +23,7 @@
 
 - **Recommend:** request on 15 February 2027.
 - **Build start:** 1 March; day 10: 11 March; go-live: 12 March.
-- **Incremental value:** 333.13 expected e-cards by 31 March versus the same 8-contractor/template plan without automation; peak backlog falls by 4,932.50 records; last upload advances from 1 April to 30 March.
+- **Incremental value:** 334.08 expected e-cards by 31 March versus the same 8-contractor/template plan without automation; peak backlog falls by 4,952.30 records; last upload advances from 1 April to 30 March.
 - **Approval condition:** confirm development cost and product-team delivery capacity; assignment does not specify automation cost.
 
 ## Plan B

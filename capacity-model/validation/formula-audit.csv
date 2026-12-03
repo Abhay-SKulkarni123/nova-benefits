@@ -1,7 +1,7 @@
-sheet,formula_errors,examples
-Inputs,0,
-Client Schedule,0,
-Daily Model,0,
-FIFO Ledger,0,
-Results,0,
-Checks,0,
+sheet,formula_cells,cached_formula_errors,suspicious_refs
+Inputs,7,0,0
+Client Schedule,177,0,0
+Daily Model,2162,0,0
+FIFO Ledger,10548,0,0
+Results,33,0,0
+Checks,59,0,0

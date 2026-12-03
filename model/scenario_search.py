@@ -145,8 +145,8 @@ def combined_template_search(candidates: List[str], k: int = 5) -> List[dict]:
         })
     results.sort(
         key=lambda x: (
-            -x["ecards"],
-            x["peak"],
+            -round(x["ecards"], 6),
+            round(x["peak"], 6),
             -x["template_lives"],
             x["send_profile"],
             x["clients"],

@@ -2,11 +2,11 @@
 
 ## Result
 
-**PASS.** The independent Python engine passes 13 automated tests. The rebuilt workbook was recalculated with LibreOffice; all six sheets have zero formula errors and all 26 formula-driven integrity checks pass.
+**PASS.** The independent Python engine currently passes 13/13 automated tests, the tracker passes 6/6 tests, and the regenerated workbook was recalculated and saved in Microsoft Excel 16.0 with zero formula errors and 26/26 formula-driven integrity checks. The Checks tab reports overall **PASS**.
 
 ## Independent reconciliation
 
-The workbook's daily outputs were compared with the Python engine for all 46 calendar dates. There were 782 numeric field comparisons and zero differences above 0.000001. The compared fields include arrivals, processed records, backlog, permanent and contractor capacity, total capacity, uploads, insurer events, e-cards, cumulative e-cards, pending HR returns, pending insurer responses, and contractor cost.
+The current recalculated workbook was compared with the Python engine for all 46 calendar dates: 782 numeric field comparisons, zero differences above 0.000001, and maximum absolute difference 7.28e-12. The compared fields include arrivals, processed records, backlog, permanent and contractor capacity, total capacity, uploads, insurer events, e-cards, cumulative e-cards, pending HR returns, pending insurer responses, and contractor cost.
 
 See `daily-reconciliation.csv` for the date-level comparison and `formula-audit.csv` for the sheet-by-sheet formula audit.
 
@@ -16,9 +16,10 @@ Run from the repository root:
 
 ```bash
 python -m unittest model.test_model_engine -v
+python pipeline-ageing-tracker/test_tracker.py -v
 ```
 
-The 13 tests cover the 25-client/45,000-life schedule, 46-day model calendar, Sunday capacity, daily capacity limits, exact correction-return timing, contractor start and ramp, contractor cost, automation build dates, HR-template eligibility and cap, cumulative e-card issuance, re-error sensitivity, alternative 1 April cutoff, parameter guardrails, the combined reference scenario, and the template-search tie-break.
+The 13 engine tests cover the 25-client/45,000-life schedule, 46-day model calendar, Sunday capacity, daily capacity limits, exact correction-return timing, contractor start and ramp, contractor cost, automation build dates, HR-template eligibility and cap, cumulative e-card issuance, re-error sensitivity, alternative 1 April cutoff, parameter guardrails, the combined reference scenario, and the template-search tie-break. The 6 tracker tests cover calendar-day ageing, Sunday exclusion, required-rate boundaries, thresholds, contractor lead time, stage snapshots and ageing buckets.
 
 ## Active Phase 2 scenario
 
@@ -28,7 +29,7 @@ The 180-life shortfall is concentrated in Client B (108 lives) and Client C (72 
 
 ## Template selection method
 
-The search evaluates all 20 clients eligible for a seven-calendar-day template lead, or **15,504 five-client combinations**. It ranks combinations by maximum e-cards, then minimum peak backlog, then maximum lives covered by selected templates, and finally the earliest send-date profile. The selected A/B/C/R/W set is the top-ranked combination under these stated tie-breaks. `scenario_search.py` reproduces this search.
+The search evaluates all 20 clients eligible for a seven-calendar-day template lead, or **15,504 five-client combinations**. It ranks combinations by maximum e-cards at six-decimal rounding (to avoid floating-point tie artefacts), then minimum peak backlog, then maximum lives covered by selected templates, and finally the earliest send-date profile. The selected A/B/C/R/W set is the top-ranked combination under these stated tie-breaks. `scenario_search.py` reproduces this search.
 
 ## Alternative cutoff interpretation
 

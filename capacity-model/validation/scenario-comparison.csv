@@ -1,12 +1,12 @@
 scenario,contractors,decision_date,templates,automation_request,automation_go_live,ecards_by_scenario_cutoff,lives_without_ecard_by_scenario_cutoff,contractor_cost,peak_backlog,peak_backlog_date,last_upload,notes
-Combined recommended,8,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44820.0,180.0,259200.0,5708.4,2027-03-18,2027-03-30,Base recommendation; A/B/C/R/W selected by modelled tie-break.
-Combined without automation,8,2027-03-06,Client A;Client B;Client C;Client R;Client W,,,44485.92,514.08,259200.0,10660.6968,2027-03-22,2027-04-01,Same contractors and templates; isolates automation's incremental value.
-6 contractors,6,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44777.8561536,222.1438464,194400.0,6608.4,2027-03-18,2027-03-31,Sensitivity analysis.
-7 contractors,7,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44816.2992,183.7008,226800.0,6158.4,2027-03-18,2027-03-30,Sensitivity analysis.
-8 contractors,8,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44820.0,180.0,259200.0,5708.4,2027-03-18,2027-03-30,Sensitivity analysis.
-9 contractors,9,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44820.0,180.0,291600.0,5258.4,2027-03-18,2027-03-30,Sensitivity analysis.
-10 contractors,10,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44820.0,180.0,324000.0,4808.4,2027-03-18,2027-03-30,Sensitivity analysis.
-"8 contractors, decision 5 days late",8,2027-03-11,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44630.8033536,369.1966464,201600.0,9489.496799999999,2027-03-22,2027-03-31,Five-calendar-day-late hiring decision sensitivity.
-Combined - 1 Apr cutoff,8,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44895.204,104.796,259200.0,5708.4,2027-03-18,2027-03-30,Alternative e-card cutoff interpretation; not base deadline.
-Combined - 7 working-day template lead,8,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44550.0,450.0,259200.0,5721.0,2027-03-18,2027-03-30,Sensitivity using seven working days instead of seven calendar days.
-Combined - re-error sensitivity,8,2027-03-06,Client A;Client B;Client C;Client R;Client W,2027-02-15,2027-03-12,44774.67705408,225.32294592,259200.0,5718.0912,2027-03-18,2027-04-01,Second correction loop applies the applicable error rate again.
+Combined recommended,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,259200.0,5708.4,2027-03-18,2027-03-30,engine-regenerated
+Combined without automation,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",,,44485.92,514.0800000000017,259200.0,10660.6968,2027-03-22,2027-04-01,engine-regenerated
+6 contractors,6,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44777.8561536,222.14384640000208,194400.0,6608.4,2027-03-18,2027-03-31,engine-regenerated
+7 contractors,7,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44816.299199999994,183.70080000000598,226800.0,6158.4,2027-03-18,2027-03-30,engine-regenerated
+8 contractors,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,259200.0,5708.4,2027-03-18,2027-03-30,engine-regenerated
+9 contractors,9,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44819.99999999999,180.00000000000728,291600.0,5258.4,2027-03-18,2027-03-30,engine-regenerated
+10 contractors,10,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,324000.0,4808.4,2027-03-18,2027-03-30,engine-regenerated
+"8 contractors, decision 5 days late",8,2027-03-11,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44630.8033536,369.19664639999974,201600.0,9489.4968,2027-03-22,2027-03-31,engine-regenerated
+Combined - 1 Apr cutoff,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44895.204,104.7960000000021,259200.0,5708.4,2027-03-18,2027-03-30,engine-regenerated
+Combined - 7 working-day template lead,8,2027-03-06,None,2027-02-15,2027-03-12,44549.99999999999,450.0000000000073,259200.0,5721.0,2027-03-18,2027-03-30,engine-regenerated
+Combined - re-error sensitivity,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44774.67705408,225.32294592000108,259200.0,5718.0912,2027-03-18,2027-04-01,engine-regenerated

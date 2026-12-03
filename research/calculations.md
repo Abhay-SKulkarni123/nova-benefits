@@ -74,8 +74,8 @@ Latest send dates:
 ## Automation comparison
 
 With eight contractors and the selected templates, automation:
-- Adds **333.13 expected e-cards** by 31 March versus the same plan without automation.
-- Reduces peak backlog by **4,932.50 records**.
+- Adds **334.08 expected e-cards** by 31 March versus the same plan without automation (44,485.92 without automation vs 44,820.00 with automation; peak backlog 10,660.70 vs 5,708.40).
+- Reduces peak backlog by **4,952.30 records**.
 - Advances the last upload from 1 April to 30 March.
 
 The assignment does not specify automation development cost. Approval should therefore be conditional on confirming delivery capacity and cost.

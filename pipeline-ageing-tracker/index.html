@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Renewal Rush 45K — Pipeline Ageing Tracker</title>
+<style>
+:root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14243a;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:0 auto;padding:24px 14px 60px}.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px}.brand{font-weight:850;font-size:22px;letter-spacing:-.02em}.sub{color:#65758b;font-size:13px;line-height:1.5}.pill{display:inline-block;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:750;background:#e8eef7;color:#29415f}.pill.red{background:#ffe7e5;color:#8f2d28}.pill.green{background:#e6f6ed;color:#145b3b}.pill.amber{background:#fff0cf;color:#775000}.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.card{background:white;border:1px solid #dfe6ef;border-radius:16px;padding:16px;box-shadow:0 3px 12px rgba(20,36,58,.04)}.kpi-label{font-size:12px;color:#6c7c90;font-weight:750}.kpi-value{font-size:24px;font-weight:850;margin-top:7px;letter-spacing:-.02em}.kpi-note{font-size:12px;color:#75859a;margin-top:5px}.sections{grid-template-columns:1.25fr .75fr}.section-title{font-size:16px;margin:0 0 12px;font-weight:850}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #edf1f6}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#67778c}td.num,th.num{text-align:right}.bar{height:8px;background:#e6ebf2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}.actions li{margin:8px 0;line-height:1.45}.legend{font-size:12px;color:#617086;line-height:1.5}.footer{text-align:center;color:#78879a;font-size:12px;margin-top:22px}select,button{font:inherit;border:1px solid #cfd8e5;border-radius:9px;padding:8px 10px;background:white}button{cursor:pointer;background:#142b45;color:white;border-color:#142b45;font-weight:700}@media(max-width:860px){.sections{grid-template-columns:1fr}.top{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><div class="brand">Nova Benefits · Renewal Rush 45K</div><div class="sub">Optional Pipeline Ageing Tracker (+10) · Operations Team command center</div></div>
+    <div><span class="pill" id="statusPill">Loading…</span></div>
+  </div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="grid sections" style="margin-top:12px">
+    <div class="card">
+      <h2 class="section-title">Pipeline stage summary</h2>
+      <table><thead><tr><th>Stage</th><th class="num">Expected records</th><th>Trigger today</th></tr></thead><tbody id="stages"></tbody></table>
+      <p class="legend">Not literal person-level IDs. Stages are engine queue components. Ageing uses calendar-day turnaround timers; Sunday has zero operational processing capacity.</p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Capacity trigger</h2>
+      <div id="trigger"></div>
+      <h2 class="section-title" style="margin-top:18px">Today’s action queue</h2>
+      <ol class="actions" id="actions"></ol>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2 class="section-title">Daily backlog and stage trend</h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><label><b>View date:</b></label><select id="dateSelect"></select><button id="todayBtn">Use suggested review date</button></div>
+    <div id="trend"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2 class="section-title">Cohort view</h2>
+    <table><thead><tr><th>Client</th><th class="num">Lives</th><th>Data expected</th><th>Template</th><th>Ageing risk note</th></tr></thead><tbody id="cohorts"></tbody></table>
+  </div>
+  <div class="footer">Generated from model outputs · No personal/employee data · Proposed operating thresholds are configurable management rules</div>
+</div>
+<script>
+const DATA_PATH = "tracker-data.json";
+const HR_TIMER = 3, INSURER_TIMER = 4, ECARD_TIMER = 1;
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function num(v,d=0){return Number(v||0).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});}
+function daysBetween(a,b){return Math.max(0,Math.round((new Date(b)-new Date(a))/86400000));}
+function pct(a,b){return b?Math.min(100,Math.max(0,(a/b)*100)):0;}
+function isOperating(date){return new Date(date+"T00:00:00").getDay()!==0;}
+function operatingDaysInclusive(start,end){let n=0,d=new Date(start+"T00:00:00"),e=new Date(end+"T00:00:00");while(d<=e){if(d.getDay()!==0)n++;d.setDate(d.getDate()+1);}return n;}
+function statusFor(value,amber,red){return value>=red?"red":value>=amber?"amber":"green";}
+function makeKPI(label,value,note,cls){const safe=cls||"green";return `<div class="card"><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${esc(value)}</div><div class="kpi-note">${esc(note)}</div><span class="pill ${safe}">${safe.toUpperCase()}</span></div>`;}
+function renderTrend(day,peak){
+  const max=Math.max(1,peak,day.backlog_end||0);
+  const rows=[["Processing backlog",day.backlog_end,"Amber above 1 peak-share; Red above 2 peak-share."],["HR correction hold",day.pending_corrections,`Standard return timer ${HR_TIMER} calendar days; escalate overdue items.`],["Insurer hold",day.pending_insurer,`Upload to endorsement ${INSURER_TIMER} calendar days; then e-card ${ECARD_TIMER} day.`],["Awaiting e-card",day.ecards,`Expected ${ECARD_TIMER} calendar day after endorsement.`]];
+  return rows.map(([label,val,note])=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${esc(label)}</b><span>${num(val,1)}</span></div><div class="bar"><i style="width:${pct(val,max)}%"></i></div><div class="legend">${esc(note)}</div></div>`).join("");
+}
+fetch(DATA_PATH).then(r=>r.json()).then(data=>{
+  const s=data.active_scenario, days=data.daily, peak=s.peak_backlog;
+  const review = days.find(d=>d.date==="2027-03-18") || days[days.length-1];
+  const backlogStatus=statusFor(review.backlog_end,peak*0.25,peak*0.50);
+  const remaining=s.lives_without_ecard_by_2027_03_31;
+  const processable=review.backlog_end+review.pending_corrections;
+  const remainingOperating=operatingDaysInclusive(review.date,s.last_safe_upload);
+  const requiredRate=remainingOperating>0?processable/remainingOperating:(processable>0?Infinity:0);
+  const capacity=review.total_capacity;
+  const capacityStatus=requiredRate>capacity?"red":"green";
+  const deadlineStatus=remaining>0?"red":"green";
+  document.getElementById('statusPill').className='pill '+(deadlineStatus==="red"?"red":capacityStatus);
+  document.getElementById('statusPill').textContent='Review '+review.date+' · '+(deadlineStatus==="red"?'DEADLINE RISK':capacityStatus.toUpperCase());
+  const kpis=[
+    makeKPI('Records received',num(45000),'25 clients · schedule control total','green'),
+    makeKPI('Open processing backlog',num(review.backlog_end,1),'At '+review.date,backlogStatus),
+    makeKPI('Awaiting HR correction',num(review.pending_corrections,1),'Calendar-day return timer',review.pending_corrections>0?'amber':'green'),
+    makeKPI('Awaiting insurer action',num(review.pending_insurer,1),'Endorsement + e-card timers',review.pending_insurer>0?'amber':'green'),
+    makeKPI('Projected without e-card',num(remaining,0),'By 31 Mar · expected value',deadlineStatus),
+    makeKPI('Oldest cohort age',num(Math.max(...data.cohorts.map(c=>daysBetween(c.data_expected,review.date))),0)+' days','Days since latest data arrival','amber'),
+    makeKPI('Capacity today',num(capacity,0),review.is_workday?'Operating day':'Sunday · zero capacity',review.is_workday?'green':'amber'),
+    makeKPI('Required daily rate',num(requiredRate,1),`${num(processable,1)} processable / ${remainingOperating} operating days`,capacityStatus),
+  ];
+  document.getElementById('kpis').innerHTML=kpis.join('');
+  const stages=[
+    ['Awaiting initial validation',review.backlog_end,'No fixed timer; FIFO until amber/red backlog share'],
+    ['Nova validation in progress',review.processed,'Same-day upload where clean'],
+    ['Returned to HR after Nova catch',review.pending_corrections,`Standard ${HR_TIMER}-calendar-day return; flag overdue`],
+    ['Insurer endorsement / rejection hold',review.pending_insurer,`Standard ${INSURER_TIMER}-calendar-day endorsement`],
+    ['Awaiting e-card generation',review.ecards,`Standard ${ECARD_TIMER}-calendar-day e-card`],
+    ['E-card issued',review.ecards_cumulative,'Cumulative expected e-cards'],
+  ];
+  document.getElementById('stages').innerHTML=stages.map(([n,v,a])=>`<tr><td>${esc(n)}</td><td class="num">${num(v,1)}</td><td>${esc(a)}</td></tr>`).join('');
+  const firstProductive=s.contractor_first_productive, peakDate=s.peak_backlog_date;
+  const hireUseful=firstProductive<=peakDate;
+  document.getElementById('trigger').innerHTML=`<p class="sub">Processable load at ${review.date}: <b>${num(processable,1)}</b> records (backlog + HR returns) over <b>${remainingOperating}</b> operating days to last safe upload (${s.last_safe_upload}). Required rate: <b>${num(requiredRate,1)}/day</b> vs capacity <b>${num(capacity,0)}/day</b>.</p><p><span class="pill ${capacityStatus}">${capacityStatus==='red'?'RED — capacity gap':'GREEN — processing capacity sufficient'}</span></p><p><span class="pill ${deadlineStatus}">${deadlineStatus==='red'?'RED — deadline risk remains':'GREEN — deadline likely met'}</span></p><p class="legend">Hiring rule: add contractors only when required rate exceeds capacity and a decision now makes them productive by the peak (${esc(peakDate)}); current lead time would deliver ${esc(firstProductive)} — ${hireUseful?'before':'after'} the peak. The residual ${num(remaining,1)} lives need targeted QA and HR/insurer expediting, not more general processing. Thresholds are configurable management recommendations, not assignment facts.</p>`;
+  const actions=deadlineStatus==="red"?[
+    `9:00 — Review ${review.date}: backlog ${num(review.backlog_end,1)}, HR ${num(review.pending_corrections,1)}, insurer ${num(review.pending_insurer,1)}; focus on Client B and C.`,
+    'Morning — assign FIFO work; issue same-day HR correction requests for overdue cases and retain a named quality lead for B/C.',
+    'Midday — escalate insurer exceptions and e-card generation; confirm no clean upload is stuck beyond its timer.',
+    'End of day — reconcile processed, uploaded, endorsed and e-carded records; recheck remaining lives and tomorrow’s capacity.'
+  ]:[
+    `9:00 — Review backlog ${num(review.backlog_end,1)}, HR ${num(review.pending_corrections,1)} and insurer ${num(review.pending_insurer,1)}.`,
+    'Morning — assign FIFO work; prioritise any amber/red ageing cohort.',
+    'Midday — review insurer exceptions and e-card timing.',
+    'End of day — reconcile stage movements and confirm tomorrow’s capacity.'
+  ];
+  document.getElementById('actions').innerHTML=actions.map(x=>`<li>${esc(x)}</li>`).join('');
+  const sel=document.getElementById('dateSelect');
+  days.forEach(d=>{const o=document.createElement('option');o.value=d.date;o.textContent=d.date+(d.is_workday?'':' · Sunday');sel.appendChild(o);});
+  sel.value=review.date;
+  function draw(date){const d=days.find(x=>x.date===date)||review;document.getElementById('trend').innerHTML=renderTrend(d,peak);}
+  sel.addEventListener('change',()=>draw(sel.value));
+  document.getElementById('todayBtn').addEventListener('click',()=>{sel.value=review.date;draw(review.date);});
+  draw(review.date);
+  document.getElementById('cohorts').innerHTML=data.cohorts.map(c=>{const age=daysBetween(c.data_expected,review.date);const toCutoff=daysBetween(c.data_expected,s.ecard_cutoff);const flag=toCutoff<=12&&!c.template_used?'red':toCutoff<=12?'amber':'green';return `<tr><td>${esc(c.client)}</td><td class="num">${num(c.lives)}</td><td>${esc(c.data_expected)}</td><td>${c.template_used?'Yes ('+esc(c.template_send)+')':'No'}</td><td><span class="pill ${flag}">${flag.toUpperCase()}</span> ${age} days since arrival; ${toCutoff} to cutoff</td></tr>`;}).join('');
+}).catch(e=>{document.getElementById('statusPill').className='pill red';document.getElementById('statusPill').textContent='Data load error — run the generator';console.error(e);});
+</script>
+</body>
+</html>

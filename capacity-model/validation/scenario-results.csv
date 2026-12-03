@@ -4,6 +4,7 @@ Contractor-only,10,2027-03-06,None,,,43970.9724,1029.0276000000013,False,324000.
 HR-template-only,0,,"Client R, Client W, Client A, Client B, Client C",,,31481.574,13518.426,False,0.0,20030.2968,2027-03-22,2027-04-01
 Automation-only,0,,None,2027-02-15,2027-03-12,36379.5,8620.5,False,0.0,16915.98,2027-03-22,2027-04-01
 Combined recommended,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44820.0,180.0,False,259200.0,5708.4,2027-03-18,2027-03-30
+Combined without automation,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",,,44485.92,514.0800000000017,False,259200.0,10660.6968,2027-03-22,2027-04-01
 Combined - decision 5 days later,8,2027-03-11,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44630.8033536,369.19664639999974,False,201600.0,9489.496799999999,2027-03-22,2027-03-31
 Combined - 27 Mar alternative,8,2027-03-06,"Client R, Client W, Client A, Client B, Client C",2027-02-15,2027-03-12,44895.204,104.7960000000021,False,259200.0,5708.4,2027-03-18,2027-03-30
 Combined - 7 working-day template lead,8,2027-03-06,None,2027-02-15,2027-03-12,44550.0,450.0,False,259200.0,5721.0,2027-03-18,2027-03-30

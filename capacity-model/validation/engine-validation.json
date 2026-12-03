@@ -1,14 +1,20 @@
 {
   "status": "PASS",
+  "current_run_note": "Engine tests pass 13/13 and tracker tests pass 6/6. The regenerated workbook was recalculated and saved in Microsoft Excel 16.0; all 26 integrity checks pass and the Checks tab reports overall PASS.",
   "python_unit_tests": {
     "passed": 13,
     "failed": 0,
     "command": "python -m unittest model.test_model_engine -v"
   },
+  "tracker_unit_tests": {
+    "passed": 6,
+    "failed": 0,
+    "command": "python pipeline-ageing-tracker/test_tracker.py -v"
+  },
   "engine_calendar_days": 46,
   "daily_engine_workbook_field_comparisons": 782,
   "daily_reconciliation_mismatches": 0,
-  "maximum_absolute_daily_difference": 3.637978807091713e-12,
+  "maximum_absolute_daily_difference": 7.275957614183426e-12,
   "workbook_formula_audit": [
     {
       "sheet": "Inputs",
@@ -194,8 +200,17 @@
     "remaining": 104.7960000000021
   },
   "recalculation": {
-    "application": "LibreOffice",
-    "version": "25.2.3.2",
-    "formula_errors": 0
+    "application": "Microsoft Excel",
+    "version": "16.0",
+    "formula_errors": 0,
+    "integrity_checks_passed": 26,
+    "integrity_checks_failed": 0,
+    "overall_status": "PASS",
+    "status": "PASS",
+    "historical_evidence": {
+      "application": "LibreOffice",
+      "version": "25.2.3.2",
+      "formula_errors": 0
+    }
   }
 }
