@@ -13,20 +13,29 @@
 - The regenerated workbook was recalculated and saved in Microsoft Excel 16.0. Current evidence records 782 daily engine-to-workbook comparisons with 0 mismatches, 26/26 workbook integrity checks and overall status PASS.
 - The recommended scenario is documented in `decisions/2-decision-log.md` and supported by `capacity-model/validation/`.
 - The recommended scenario forecasts 44,820 e-cards by 31 March, leaving 180 expected lives without e-cards; contractor cost is ₹259,200.
+- The base-case last safe clean upload is 26 March 2027. The last safe errored-record arrival is 23 March for the caught path and 19 March for the missed path; use 19 March if the detection path is unknown. Arithmetic and engine verification are in [research/calculations.md](../research/calculations.md).
 - The employee-verification prototype is at `employee-verification/index.html`. It uses synthetic demonstration data and runs locally in a browser.
 - The optional Pipeline Ageing Tracker is in `pipeline-ageing-tracker/` and uses model-generated aggregates only.
 
-## Remaining checks before sending
+## External verification checklist — still candidate action
 
-- Add genuine, shareable AI chat URLs required by the assignment. Do not invent links or use private/non-shareable URLs.
-- Record the actual assignment email receipt timestamp and verify the 72-hour deadline; do not infer the timestamp.
-- Complete a final visual review of the recalculated workbook's key sheets, inputs and formulas.
-- Run the prototype locally and test employee/dependent editing, required-field validation, confirmation and CSV export.
-- Confirm all final attachments and links are included in one reply to the assignment recipient.
+- [ ] Confirm that the ChatGPT URL recorded in the root README opens for the intended recipient. It is retained only as a collaboration reference; public shareability has not been verified. If it does not open, provide a genuine shareable URL. Do not invent a replacement.
+- [ ] Add one genuine AI-disagreement example to `02-decisions-and-plan-b.md`; the current section is explicitly awaiting candidate input.
+- [ ] Enter the actual assignment email receipt timestamp below from the original email. Do not infer it from the project start date, repository history, or conversation date.
+- [ ] Calculate the 72-hour deadline from that timestamp and enter it below.
+- [ ] Complete a final manual visual review of the recalculated workbook's key sheets, inputs and formulas.
+- [ ] Run the prototype locally and manually test employee/dependent editing, required-field validation, confirmation and CSV export.
+- [ ] Complete a manual visual/responsive review of the optional tracker in a browser.
+- [ ] Confirm all final attachments and links are included in one reply to the assignment recipient.
 
 ## Recipient and deadline
 
-The assignment specifies one email reply to `hari_shankar@nova-benefits.com` within 72 hours of the actual assignment email receipt. Record the actual receipt timestamp and calculate the deadline from it.
+The assignment specifies one email reply to `hari_shankar@nova-benefits.com` within 72 hours of the actual assignment email receipt.
+
+| Pending input | Value |
+|---|---|
+| Actual assignment email receipt timestamp | `PENDING — enter from the original email` |
+| Calculated 72-hour submission deadline | `PENDING — receipt timestamp + 72 hours` |
 
 ## Handling and privacy
 

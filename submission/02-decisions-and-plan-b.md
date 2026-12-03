@@ -67,6 +67,19 @@ The eight-contractor plan costs **₹259,200**: 8 people × 18 paid working days
 
 The model shows that nine and ten contractors produce no additional e-cards over eight by 31 March, while adding ₹32,400 and ₹64,800 respectively. The binding issue for the final 180 expected lives is the residual error and correction/insurer turnaround in Clients B and C. The recovery action should therefore target those records before upload rather than simply add general processing capacity.
 
+## Where we disagreed with AI — awaiting candidate confirmation
+
+The assignment asks for one genuine example where human judgement differed from an AI recommendation. The repository records an AI collaboration reference and model-backed decisions, but it does not establish a specific AI recommendation that was rejected. No disagreement has been invented or attributed to AI without source evidence.
+
+**Status: AWAITING CANDIDATE INPUT — do not submit this section unchanged.** Before sending, the candidate must add one real example that states:
+
+1. What the AI suggested.
+2. What was challenged and why.
+3. The source fact, approved assumption or model result that supported the final human decision.
+4. The operational or business consequence of choosing differently.
+
+The candidate should keep the example factual and consistent with U1–U11 and `decisions/2-decision-log.md`.
+
 ## Model limitations
 
 - Fractional volumes are expected values from percentage-based error assumptions, not actual person-level counts.

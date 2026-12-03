@@ -1,65 +1,80 @@
 # Nova Benefits — Renewal Rush 45K
 
-## Assignment Submission
+## Objective and assignment context
 
-This repository contains the operational capacity model, implementation recommendations, and employee verification prototype developed for the Nova Benefits Renewal Rush 45K assignment.
+Nova must prepare 25 corporate clients covering 45,000 lives for policies starting **1 April 2027**. The assignment wording requires every eligible life to have an active e-card by 1 April; the approved base convention U3 is stricter, committing to e-cards by **31 March 2027** and keeping 1 April only as an alternative. The brief asks for an honest count of the lives that cannot be saved plus a practical plan for them.
 
-The objective is to help Nova process renewals for 25 corporate clients covering approximately 45,000 lives and ensure every eligible member receives an active e-card by **1 April 2027**.
+This repository contains the editable capacity model, dated operating decisions, employee self-verification prototype, validation evidence and an optional Pipeline Ageing Tracker. The source assignment and private interview guide are deliberately excluded from the public repository.
 
-## AI Chat Reference
+## Mandatory deliverables
 
-The following ChatGPT conversation contains the assignment planning, problem analysis, modelling discussions, implementation guidance, and review:
-
-[Complete assignment discussion](https://chatgpt.com/c/6b0ffe25-c584-83e8-9715-2b2bb50a5fe8)
-
-## Repository Contents
-
-| Folder | Contents |
+| Deliverable | File |
 |---|---|
-| `model/` | Python capacity model, scenario search, tests, and generated Excel workbook |
-| `research/` | Problem understanding, operating rules, assumptions, calculations, and client schedule |
-| `capacity-model/validation/` | Model validation outputs, scenario comparisons, reconciliation, and formula audit |
-| `pipeline-ageing-tracker/` | Optional Pipeline Ageing Tracker (bonus): generated model data, command-center UI, calculations and tests |
-| `decisions/` | Decision log and open questions |
-| `submission/` | CEO summary, decisions and Plan B, assumptions, prototype explanation, and submission notes |
-| `employee-verification/` | Employee verification prototype and usage notes |
+| Five-sentence CEO summary | [submission/01-CEO-summary.md](submission/01-CEO-summary.md) |
+| Capacity model | [model/nova-renewal-capacity-model.xlsx](model/nova-renewal-capacity-model.xlsx) |
+| Decisions, budget and Plan B | [submission/02-decisions-and-plan-b.md](submission/02-decisions-and-plan-b.md) |
+| Assumptions | [submission/03-assumptions.md](submission/03-assumptions.md) |
+| Employee verification prototype | [employee-verification/index.html](employee-verification/index.html) |
+| Prototype one-page explanation | [submission/04-prototype-one-page.md](submission/04-prototype-one-page.md) |
+| Submission notes and external checklist | [submission/README.md](submission/README.md) |
+| Approved convention log | [decisions/decision-log.md](decisions/decision-log.md) |
+| Model-backed decision log | [decisions/2-decision-log.md](decisions/2-decision-log.md) |
 
-## Recommended Operating Scenario
+## Recommended scenario
 
-The recommended scenario from the model is:
-
-| Decision | Recommendation |
+| Item | Validated recommendation |
 |---|---|
-| Contractors | 8 |
-| Hiring decision deadline | 6 March 2027 |
-| First productive day | 11 March 2027 |
-| HR validation template clients | A, B, C, R, W |
-| Automation request date | 15 February 2027 |
-| Automation go-live | 12 March 2027 |
-| Contractor cost | ₹2,59,200 |
-| Expected e-cards by 31 March | 44,820 |
-| Expected lives without e-cards | 180 |
+| Contractors | **8** |
+| Hiring decision date | **6 March 2027** |
+| Contractors first productive | **11 March 2027** |
+| Automation request | **15 February 2027** |
+| Automation go-live | **12 March 2027** |
+| HR validation templates | **Clients A, B, C, R and W** |
+| Contractor cost through 31 March | **₹259,200** |
+| Expected e-cards by 31 March | **44,820** |
+| Expected lives without e-cards | **180** |
 
-The model indicates that this scenario does **not** fully meet the 31 March operational cutoff. The remaining 180 expected lives require targeted follow-up and escalation rather than being treated as covered.
+The five template latest-send dates are R — 25 February, W — 4 March, A — 11 March, B — 13 March and C — 15 March 2027.
 
-## Capacity Model
+The model does **not** fully meet the approved 31 March operational cutoff. The 180-life residual is expected-value exposure, not a literal list of people, and is concentrated in **Client B (108 expected lives)** and **Client C (72 expected lives)**. Adding a ninth or tenth contractor does not improve the modelled e-card count by the cutoff.
 
-The model simulates daily operational processing across the assignment window and accounts for:
+## Plan B
 
-- Six permanent operations associates.
-- Contractor hiring lead time and productivity ramp-up.
-- Working-day capacity, with Sundays excluded.
-- Incoming record errors and Nova's validation process.
-- HR correction turnaround and returned-record revalidation.
-- Insurer rejection and endorsement timelines.
-- E-card generation timelines.
-- HR validation templates and their reduced error rate.
-- Automation development lead time and increased processing productivity.
-- FIFO handling of records and correction backlogs.
+Plan B is targeted, not a claim of guaranteed recovery:
 
-The Excel workbook is designed to keep key assumptions and calculations editable so that alternative inputs and scenarios can be tested.
+1. Assign a named quality lead to Clients B and C before their data arrives.
+2. Run a second-pass, exception-focused review of both files before upload.
+3. Return identified issues to HR the same day and revalidate corrected records immediately.
+4. Reconcile upload, endorsement, rejection, HR correction and e-card status daily.
+5. Escalate missed HR or insurer turnaround the same day; do not tell an employee their cover is active until the e-card is confirmed.
 
-### Run the model
+The second-pass review is an operational proposal, not a quantified model lever. Its detection rate, staffing cost and client turnaround need confirmation.
+
+## Part A timing answers
+
+Under approved convention U3, the base e-card cutoff is **31 March 2027**, making the last safe clean upload **26 March 2027**. For an errored record:
+
+| Path | Last safe arrival |
+|---|---|
+| Caught by Nova, 3-calendar-day HR return | **23 March 2027** |
+| Missed by Nova, 4-day insurer rejection plus 3-day HR return | **19 March 2027** |
+| Detection path unknown — conservative intake cutoff | **19 March 2027** |
+
+Both cutoff paths return on Friday 26 March, so no Sunday upload is assumed. Date arithmetic, engine event checks and cached workbook values are documented in [research/calculations.md](research/calculations.md).
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [model/](model/) | Python engine, scenario search, test suite and workbook generator |
+| [capacity-model/validation/](capacity-model/validation/) | Reconciliation, formula audit and machine-readable validation evidence |
+| [research/](research/) | Source interpretation, assumptions, schedule, calculations and traceability |
+| [decisions/](decisions/) | U1–U11 approvals, open questions and Phase 2 decision log |
+| [submission/](submission/) | Reviewer-facing submission documents and external checklist |
+| [employee-verification/](employee-verification/) | Local, synthetic-data prototype |
+| [pipeline-ageing-tracker/](pipeline-ageing-tracker/) | Optional bonus tracker and its tests |
+
+## Run the model and tests
 
 From the repository root:
 
@@ -68,93 +83,79 @@ python -m unittest model.test_model_engine -v
 python -m model.build_workbook
 ```
 
-The generated workbook is available at:
+The workbook is [model/nova-renewal-capacity-model.xlsx](model/nova-renewal-capacity-model.xlsx). Inputs, formulas, daily calculations, FIFO ledger, results and checks are kept in separate sheets.
 
-`model/nova-renewal-capacity-model.xlsx`
+Tracker checks:
 
-### Run the optional Pipeline Ageing Tracker
+```bash
+python pipeline-ageing-tracker/test_tracker.py -v
+node pipeline-ageing-tracker/test_tracker_ui.js
+```
+
+## Run the prototype and optional tracker
+
+The prototype is a local browser demo only. It uses synthetic data and is not connected to Nova, an insurer, an HRIS or any live system.
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/employee-verification/`.
+
+For the optional tracker:
 
 ```bash
 python pipeline-ageing-tracker/generate_tracker_data.py
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/pipeline-ageing-tracker/`. The tracker uses model-generated aggregates only and does not contain employee-level data. See `pipeline-ageing-tracker/README.md` for metrics, thresholds, triggers and limitations.
+Then open `http://localhost:8000/pipeline-ageing-tracker/`. See [pipeline-ageing-tracker/README.md](pipeline-ageing-tracker/README.md) for metrics, thresholds and limitations.
 
-## Decisions and Plan B
+## Validation evidence
 
-The recommended operating plan combines contractor capacity, early HR template adoption, and automation.
+| Check | Current evidence |
+|---|---|
+| Python engine tests | **13/13 passed** |
+| Tracker Python tests | **6/6 passed** |
+| Tracker date-selector UI tests | **9/9 passed** |
+| Workbook integrity checks | **26/26 passed**, Checks tab overall **PASS** |
+| Engine-to-workbook reconciliation | **782** daily field comparisons, **0** mismatches above tolerance |
+| Maximum observed absolute difference | `7.28e-12` |
+| Cached workbook formula errors | **0** |
+| Prototype local HTTP smoke check | HTML returned **HTTP 200** |
 
-The model identifies a residual expected shortfall of 180 lives in the recommended scenario. The proposed Plan B is to:
+Detailed evidence is in [capacity-model/validation/README.md](capacity-model/validation/README.md), [engine-validation.json](capacity-model/validation/engine-validation.json), [daily-reconciliation.csv](capacity-model/validation/daily-reconciliation.csv) and [formula-audit.csv](capacity-model/validation/formula-audit.csv).
 
-1. Prioritise the affected records and clients for a second-pass pre-upload quality check.
-2. Raise targeted correction requests with the relevant HR teams.
-3. Track corrected records through revalidation and upload.
-4. Reconcile member-level status daily.
-5. Escalate records at risk of missing the deadline.
-6. Count a member as covered only after the e-card is confirmed.
+Automated tests do not replace visual review. A manual visual/responsive browser review of the workbook, prototype and tracker remains a candidate action.
 
-The Plan B is an operational mitigation proposal, not a guarantee that all remaining e-cards will be issued by the deadline.
+## Assumptions and limitations
 
-## Employee Verification Prototype
+The model follows approved conventions U1–U11 in [research/assumptions.md](research/assumptions.md). Key boundaries:
 
-The prototype is available in:
+- One record represents one covered life; percentage flows produce fractional expected values, not literal partial people.
+- Corrected records return clean after at most one correction loop in the base case; re-error is a sensitivity.
+- Sunday has zero operational processing capacity; fixed insurer and HR timers still run in calendar days.
+- Contractor ramp, automation go-live and template lead time follow the approved conventions, not alternative interpretations.
+- The 27 March upload date and 1 April e-card generation are an alternative, not the approved base.
+- The model is a planning simulation. It depends on HR response times, insurer adherence, staffing and automation delivery; it is not a person-level operational ledger.
 
-`employee-verification/index.html`
+## Optional Pipeline Ageing Tracker — bonus deliverable
 
-To run it, open the HTML file in a browser.
+The [Pipeline Ageing Tracker](pipeline-ageing-tracker/index.html) is an optional command-center mockup for the Ops lead. It is generated from the same model outputs and contains no employee-level or personal data.
 
-The prototype demonstrates an employee-facing verification flow with:
+It recalculates KPIs, stage summary, capacity trigger, actions, trend, cohort ageing and status for the selected review date. The suggested review date is 18 March 2027; invalid dates fall back safely. Full metric definitions, thresholds, owner and review cadence are in [pipeline-ageing-tracker/README.md](pipeline-ageing-tracker/README.md).
 
-- Employee information review and correction.
-- Dependent addition, editing, and removal.
-- Input validation before confirmation.
-- Reconfirmation when previously verified information changes.
-- CSV export after successful verification.
-- Illustrative progress and social-proof elements.
+## AI collaboration and external checks
 
-The prototype uses dummy data and is intended to demonstrate the proposed employee experience. It is not connected to live employee, insurer, or Nova Benefits systems.
+The repository records this ChatGPT reference from earlier collaboration work: [AI collaboration reference](https://chatgpt.com/c/6b0ffe25-c584-83e8-9715-2b2bb50a5fe8). Public shareability has **not** been verified, and no replacement URL has been invented.
 
-## Validation and Testing
+Before submitting, the candidate must:
 
-Current engine and tracker tests:
-
-```bash
-python -m unittest model.test_model_engine -v
-python pipeline-ageing-tracker/test_tracker.py -v
-node pipeline-ageing-tracker/test_tracker_ui.js
-```
-
-The current Python engine suite passes **13/13 tests**. The Pipeline Ageing Tracker Python suite passes **6/6 tests**, and its date-selector UI suite passes **9/9 tests**. The regenerated workbook was recalculated and saved in **Microsoft Excel 16.0**: **26/26 workbook checks** pass, **782 daily engine-to-workbook field comparisons** show **0 mismatches**, and the Checks tab reports overall **PASS**.
-
-The employee verification prototype was previously manually tested for employee-only exports, employee-plus-dependent exports, multiple dependents, missing required information, and invalidation of confirmation after edits.
-
-## Assumptions and Limitations
-
-The model is a planning simulation based on the assignment's operating rules and the documented assumptions in `research/assumptions.md`.
-
-Important modelling assumptions include:
-
-- One record represents one covered life.
-- Expected fractional record counts represent modelled averages, not literal partial people.
-- Corrected records are assumed to return clean after one correction cycle.
-- Contractor productivity is modelled using the documented ramp-up assumptions.
-- Automation productivity begins after the assumed development and go-live period.
-- The model's projected outcomes depend on the accuracy of input assumptions and timely action by HR teams, staffing, and insurer operations.
-
-Actual execution would require confirmation of staffing availability, HR response times, insurer processing, automation feasibility, and the final operational data.
-
-## Submission Scope
-
-This repository contains the mandatory assignment work:
-
-1. CEO summary.
-2. Capacity model.
-3. Operational decisions and Plan B.
-4. Employee verification prototype and its explanation.
-5. Assumptions and AI chat reference.
-
-It also includes the optional **Pipeline Ageing Tracker** bonus feature in `pipeline-ageing-tracker/`. This is clearly labelled as an additional command-center enhancement and does not replace any mandatory deliverable.
+- [ ] Confirm the AI chat link opens for the intended recipient and replace it with a genuine shareable link if needed.
+- [ ] Add one genuine AI-disagreement example to Part C; the current [section](submission/02-decisions-and-plan-b.md) is explicitly awaiting candidate input.
+- [ ] Enter the actual assignment email receipt timestamp and the calculated 72-hour deadline in [submission/README.md](submission/README.md).
+- [ ] Complete the manual visual/responsive reviews listed above.
+- [ ] Confirm all attachments and links are included in one email reply to the assignment recipient.
 
 ## Repository
 

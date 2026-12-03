@@ -88,9 +88,22 @@ The 180-life residual is attributable in the model to:
 
 Plan B is targeted second-pass pre-upload QA for Clients B and C, with same-day HR correction requests and a goal of clean corrected data early enough to revalidate and upload by the 26 March base-case last safe upload. This is an operational proposal, **not** a quantified model lever, a guaranteed recovery or a claim that all errors will be detected.
 
+## Part A — last arrival date for an errored record
+
+Base-case rule: U3 requires the e-card by **31 March 2027**. A clean upload becomes an e-card after four calendar days to endorsement plus one calendar day to issuance, so the last safe clean upload is **26 March 2027** (`26 Mar + 4 + 1 = 31 Mar`). Corrections enter the processing queue on their return date; Sunday capacity is zero, so a Sunday return would wait for the next working day.
+
+| Error path | Calendar arithmetic from the last safe upload | Last safe arrival | Engine verification |
+|---|---|---|---|
+| Caught by Nova | `26 Mar − 3 calendar days = 23 Mar` | **23 March 2027** | An isolated 100-record run arriving 23 Mar is caught, returns on 26 Mar, is revalidated/uploaded on 26 Mar and produces the e-card on 31 Mar. The same run arriving 24 Mar returns/uploads on 27 Mar and the e-card falls on 1 Apr, after the base cutoff. |
+| Missed by Nova | `26 Mar − 4 calendar days to rejection − 3 calendar days to HR return = 19 Mar` | **19 March 2027** | An isolated 100-record run arriving 19 Mar is uploaded with an error that day, is rejected on 23 Mar, returns from HR on 26 Mar, is revalidated/uploaded on 26 Mar and produces the e-card on 31 Mar. The same run arriving 20 Mar returns/uploads on 27 Mar and the e-card falls on 1 Apr. |
+
+If the detection path is unknown, use **19 March 2027** as the conservative intake cutoff because the missed-error path has the longer turnaround. Both cutoff paths return on Friday 26 March, so neither relies on a Sunday upload.
+
+These dates are not mental-arithmetic additions only. `model/model_engine.py` reports `last_safe_error_caught = 2027-03-23` and `last_safe_error_missed = 2027-03-19`, and the recalculated workbook's `Results` sheet stores the same two dates. The 27 March alternative would shift both cutoffs by one calendar day but is not the approved base case.
+
 ## Validation evidence
 
-The corrected workbook was recalculated with LibreOffice and compared against the Python engine.
+The corrected workbook was recalculated and saved in Microsoft Excel 16.0 and compared against the Python engine; the earlier LibreOffice comparison is retained in the validation evidence.
 
 - Python tests: **13/13 passed**.
 - Calendar simulated: **46 days**.
