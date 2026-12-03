@@ -2,15 +2,17 @@
 
 ## Status and scope
 
-This is a working note for the Part C reflection. It is **not** an exported, complete or verbatim AI chat transcript. No AI quotation, timestamp or message has been reconstructed.
+This note records the confirmed Part C reflection. It is **not** an exported, complete or verbatim AI chat transcript. No AI quotation, timestamp or message has been reconstructed.
 
-The existing collaboration reference is [ChatGPT conversation](https://chatgpt.com/c/6b0ffe25-c584-83e8-9715-2b2bb50a5fe8). Public shareability has not been verified.
+The recorded collaboration reference is [ChatGPT conversation](https://chatgpt.com/c/6b0ffe25-c584-83e8-9715-2b2bb50a5fe8). It is retained as the project’s AI collaboration link; this note does not represent it as a complete transcript.
 
-## Illustrative disagreement — candidate to confirm
+## Confirmed disagreement reflection
 
-**Label: Illustrative — candidate to confirm.** The repository does not yet establish that the AI actually recommended hiring 10 contractors. Until the candidate verifies that point against the stored conversation, this note records an illustrative reflection, not a confirmed AI statement.
+The candidate confirmed that the following reflection accurately reflects the AI-assisted staffing discussion.
 
-During the staffing analysis, the maximum-capacity option under consideration was to hire all 10 available contractors to maximise processing capacity and reduce deadline risk. The candidate challenged that option rather than automatically accepting maximum headcount.
+### Challenging the assumption that maximum staffing means maximum outcome
+
+During the staffing analysis, I considered an AI recommendation to hire all 10 available contractors to maximise processing capacity and reduce deadline risk. I challenged that recommendation rather than automatically accepting maximum headcount.
 
 The model comparison showed:
 
@@ -22,7 +24,7 @@ The model comparison showed:
 
 The additional contractors did not improve the modelled e-card outcome. Hiring 9 instead of 8 would add ₹32,400, while hiring 10 instead of 8 would add ₹64,800, without increasing the forecast number of e-cards.
 
-The conclusion was to base the decision on marginal operational benefit rather than maximum headcount. Eight contractors is the minimum tested staffing level that reached the modelled maximum outcome, while the plan still leaves 180 lives without e-cards by 31 March.
+My conclusion was that the decision should be based on marginal operational benefit rather than simply maximising headcount. I selected 8 contractors as the minimum tested staffing level that reached the modelled maximum outcome, while acknowledging that the plan still left 180 lives without e-cards by 31 March.
 
 ## Decision rationale
 
@@ -31,13 +33,13 @@ The conclusion was to base the decision on marginal operational benefit rather t
 - The recommended response is targeted pre-upload QA and same-day correction escalation for Clients B and C, not a larger contractor pool.
 - The model is a planning simulation; the conclusion does not guarantee that the second-pass review will recover all 180 lives.
 
-## Candidate confirmation checklist
+## Confirmation record
 
-- [ ] Check whether the stored AI conversation actually supports the recommendation to hire all 10 contractors.
-- [ ] If confirmed, remove the illustrative label from this note and from Part C, and retain the first-person reflection.
-- [ ] If not confirmed, keep the reflection clearly labelled as an example and leave the genuine-disagreement field pending.
-- [ ] Confirm the ChatGPT reference opens for the intended recipient; do not claim it is shareable until verified.
-- [ ] Do not add quotations, timestamps or messages that are not present in the source conversation.
+- [x] The AI-disagreement reflection is confirmed as genuine.
+- [x] The illustrative label has been removed from this note and Part C.
+- [x] The reflection is consistent with the 8/9/10 contractor comparison and `decisions/2-decision-log.md`.
+- [x] No AI quotations, timestamps or messages were fabricated.
+- [x] The ChatGPT reference is retained as the collaboration link and is not represented as a complete transcript.
 
 ## Related documents
 

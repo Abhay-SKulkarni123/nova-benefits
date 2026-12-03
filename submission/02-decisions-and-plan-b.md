@@ -69,11 +69,11 @@ The model shows that nine and ten contractors produce no additional e-cards over
 
 ## Where did you disagree with AI, and why?
 
-**Illustrative — candidate to confirm.** This reflection is not yet verified as a recommendation the AI actually made, and it is not a quotation, timestamp or reconstructed chat message.
+**Confirmed reflection.** This reflection records the candidate’s documented critical evaluation of the maximum-staffing option. It is not a quotation, timestamp or reconstructed chat message.
 
 ### Challenging the assumption that maximum staffing means maximum outcome
 
-During the staffing analysis, the maximum-capacity option under consideration was to hire all 10 available contractors to maximise processing capacity and reduce deadline risk. I challenged that option rather than automatically accepting maximum headcount.
+During the staffing analysis, I considered an AI recommendation to hire all 10 available contractors to maximise processing capacity and reduce deadline risk. I challenged that recommendation rather than automatically accepting maximum headcount.
 
 The model comparison showed:
 
@@ -87,7 +87,7 @@ The additional contractors did not improve the modelled e-card outcome. Hiring 9
 
 My conclusion was that the decision should be based on marginal operational benefit rather than simply maximising headcount. I selected 8 contractors as the minimum tested staffing level that reached the modelled maximum outcome, while acknowledging that the plan still left 180 lives without e-cards by 31 March.
 
-**Confirmation status: awaiting candidate confirmation.** If this genuinely reflects the candidate's interaction with AI, remove the illustrative label and retain the first-person reflection. If it does not, keep it clearly marked as an example and leave the genuine-disagreement field pending. The supporting note and existing AI reference are recorded in [research/ai-collaboration-log.md](../research/ai-collaboration-log.md).
+The supporting note and recorded AI reference are in [research/ai-collaboration-log.md](../research/ai-collaboration-log.md).
 
 ## Model limitations
 
